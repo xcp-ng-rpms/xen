@@ -365,8 +365,14 @@ Patch1030: xsa515.patch
 Patch1031: 0001-x86-vpt-Validate-timer-object-with-generation-number.patch
 
 # Viridian for >64 vCPUs
-#Patch1032: 0001-xenguest-Apply-hcall_ipi-setting-from-xenstore.patch
-#Patch1033: 0002-xenguest-Support-Viridian-flags-for-64-vCPUs.patch
+Patch1032: 0001-xenguest-Apply-hcall_ipi-setting-from-xenstore.patch
+Patch1033: 0002-xenguest-Support-Viridian-flags-for-64-vCPUs.patch
+
+# Fix WBINVD on C3 entry on AMD CPUs
+Patch1034: 0001-x86-ACPI-optimise-C3-entry-on-AMD-CPUs.patch
+
+# libxenstat fix backport
+Patch1035: 0001-tools-libxenstat-don-t-lose-all-VIFs-when-dom0-has-n.patch
 
 ExclusiveArch: x86_64
 
@@ -1222,7 +1228,10 @@ fi
 %{?_cov_results_package}
 
 %changelog
-* Tue Dec 01 2026 Teddy Astie <teddy.astie@vates.tech> - 4.17.7-8.1 - WIP
+* Tue Dec 01 2026 Teddy Astie <teddy.astie@vates.tech> - 4.17.7-8.1
+- Reapply viridian patches
+- Stop doing WBINVD on C3 entry on AMD Zen to improve performance
+- Backport libxenstat fix around missing VIFs
 - Remove XSA-535 patches now part of XS release
 - Sync with XenServer 4.17.7-8
 - *** Upstream changelog ***

@@ -378,6 +378,8 @@ Patch1041: 0005-libs-guest-Reduce-number-of-iovecs-in-write_batch.patch
 Patch1042: 0006-tools-libs-guest-compress-PAGE_DATA-records-with-LZ4.patch
 Patch1043: 0007-tools-libs-guest-stop-compressing-PAGE_DATA-when-it-.patch
 Patch1044: 0008-tools-libs-guest-add-XCFLAGS_COMPRESS_LZ4-to-request.patch
+# Remove check on LZ4 version
+Patch1045: 0001-xg_sr_common-remove-preprocessor-check-on-LZ4-versio.patch
 
 ExclusiveArch: x86_64
 
@@ -1236,6 +1238,7 @@ fi
 * Mon Nov 30 2026 Lucas Pottier <lucas.pottier@vates.tech> - 4.17.7-7.2.0.lz4.1
 - Backport libxenguest LZ4 compression v2 patches 1-6
 - Backport additional patches for cleaner apply of patch 4
+- Remove LZ4 version check in libxenguest save/restore to compile in XCP-ng 8.3
 
 * Thu Nov 26 2026 Teddy Astie <teddy.astie@vates.tech> - 4.17.7-7.2
 - Temporarily revert viridian patches

@@ -1,0 +1,33 @@
+From ad728120e7dbb031fa435d2eafb2ab4672d5cc5e Mon Sep 17 00:00:00 2001
+From: Lucas Pottier <lucas.pottier@vates.tech>
+Date: Mon, 30 Nov 2026 10:19:28 +0100
+Subject: [PATCH] xg_sr_common: remove preprocessor check on LZ4 version
+
+XCP-ng 8.3 ships LZ4 1.7.5, which would be compiled out of the
+libxenguest save/restore routine. The likelihood of triggering the
+decompression bug in this version seems low enough for testing purposes.
+Remove the preprocessor check.
+Original bug report: https://github.com/lz4/lz4/issues/397
+
+Signed-off-by: Lucas Pottier <lucas.pottier@vates.tech>
+
+diff --git a/tools/libs/guest/xg_sr_common.h b/tools/libs/guest/xg_sr_common.h
+index a56b17aa7c..6a865a3639 100644
+--- a/tools/libs/guest/xg_sr_common.h
++++ b/tools/libs/guest/xg_sr_common.h
+@@ -5,15 +5,9 @@
+ 
+ #if defined(HAVE_LZ4)
+ #include <lz4.h>
+-/*
+- * 1.8.1 fixed a memcpy() from NULL in LZ4F_decompress().
+- * 1.9.0's decoder reads past its input (fixed in 1.9.1).
+- */
+-#if LZ4_VERSION_NUMBER >= 10801 && LZ4_VERSION_NUMBER != 10900
+ #include <lz4frame.h>
+ #define XG_SR_LZ4
+ #endif
+-#endif
+ 
+ #include "xg_private.h"
+ #include "xg_save_restore.h"

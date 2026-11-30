@@ -194,6 +194,8 @@ Patch145: public-abi.patch
 Patch1000: xcpng-no-default-lockdown.patch
 # Fix xenguest EMP path (xg_emu.c) to accept mem_pnode from emu-manager
 Patch1001: xenguest-xg_emu-mem_pnode.patch
+# Identify XCP-ng in the dom0 kernel hypercall filtering ABI version
+Patch1004: identify-XCP-ng-PRIVCMD_FILTERING_ABI_VERSION.patch
 %endif
 
 # Viridian for >64 vCPUs
@@ -1145,6 +1147,8 @@ fi
 %changelog
 * Mon Nov 30 2026 Corentin Oparowski <corentin.oparowski@vates.tech> - 4.21.2-3.5
 - Replace the xen.xs SBAT entry with xen.xcpng
+- Identify XCP-ng in PRIVCMD_FILTERING_ABI_VERSION (vendor bit 31)
+- Expect PRIVCMD_FILTERING_ABI_VERSION 0x80090003 from the dom0 kernel
 
 * Thu Oct 08 2026 Julian Vetter <julian.vetter@vates.tech> - 4.21.2-3.4
 - Exclude pv_iommu from non-x86 builds

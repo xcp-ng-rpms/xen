@@ -1,6 +1,7 @@
-From: Roger Pau Monne <roger@xenproject.org>
-Date: Tue, 27 Oct 2026 09:02:32 +0100
-Subject: [PATCH 3/3] x86/mm: take an extra page reference in p2m_add_foreign()
+From bd17e8ed97007216c2584bd0d48a56939360b5db Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>
+Date: Thu, 26 Nov 2026 18:02:00 +0100
+Subject: x86/mm: take an extra page reference in p2m_add_foreign()
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -26,12 +27,11 @@ This is XSA-535 / CVE-2026-119783
 
 Signed-off-by: Roger Pau Monné <roger@xenproject.org>
 Acked-by: Jan Beulich <jbeulich@suse.com>
----
- xen/arch/x86/mm/p2m.c | 24 ++++++++++++++++++++++--
- 1 file changed, 22 insertions(+), 2 deletions(-)
+master commit: 768deeb73eb9409a45729837275291bda62ad449
+master date: 2026-11-26 17:26:32 +0100
 
 diff --git a/xen/arch/x86/mm/p2m.c b/xen/arch/x86/mm/p2m.c
-index e539020308cd..d99e8d510a39 100644
+index 159191d5f241..43ca335a4148 100644
 --- a/xen/arch/x86/mm/p2m.c
 +++ b/xen/arch/x86/mm/p2m.c
 @@ -2336,10 +2336,12 @@ static int p2m_add_foreign(struct domain *tdom, unsigned long fgfn,
@@ -90,6 +90,3 @@ index e539020308cd..d99e8d510a39 100644
   put_one:
      put_page(page);
  
--- 
-2.55.0
-

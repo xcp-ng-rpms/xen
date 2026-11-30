@@ -1,7 +1,7 @@
-From: Roger Pau Monne <roger@xenproject.org>
-Date: Tue, 27 Oct 2026 09:02:05 +0100
-Subject: [PATCH 2/3] x86/mm: take an extra page reference in
- xenmem_add_to_physmap_one()
+From 138bd35b4eee2f53526af509fd258ed5c9d7a544 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>
+Date: Thu, 26 Nov 2026 18:01:41 +0100
+Subject: x86/mm: take an extra page reference in xenmem_add_to_physmap_one()
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -27,12 +27,11 @@ This is XSA-535 / CVE-2026-119782
 
 Signed-off-by: Roger Pau Monné <roger@xenproject.org>
 Acked-by: Jan Beulich <jbeulich@suse.com>
----
- xen/arch/x86/mm/p2m.c | 25 +++++++++++++++++++++++--
- 1 file changed, 23 insertions(+), 2 deletions(-)
+master commit: a644c78e9740cd69645d0ccc08f86f3c9297ce7d
+master date: 2026-11-26 17:26:10 +0100
 
 diff --git a/xen/arch/x86/mm/p2m.c b/xen/arch/x86/mm/p2m.c
-index 511b251bc339..e539020308cd 100644
+index 873448472517..159191d5f241 100644
 --- a/xen/arch/x86/mm/p2m.c
 +++ b/xen/arch/x86/mm/p2m.c
 @@ -2431,13 +2431,15 @@ int xenmem_add_to_physmap_one(
@@ -52,7 +51,7 @@ index 511b251bc339..e539020308cd 100644
      switch ( space )
      {
      case XENMAPSPACE_shared_info:
-@@ -2487,8 +2489,15 @@ int xenmem_add_to_physmap_one(
+@@ -2489,8 +2491,15 @@ int xenmem_add_to_physmap_one(
       * general, for pages which can subsequently be freed this imperative:
       * Upon freeing we wouldn't be able to find other mappings in the P2M
       * (unless we did a brute force search).
@@ -69,7 +68,7 @@ index 511b251bc339..e539020308cd 100644
  
      /* XENMAPSPACE_gmfn: Check if the MFN is associated with another GFN. */
      old_gpfn = get_gpfn_from_mfn(mfn_x(mfn));
-@@ -2508,8 +2517,17 @@ int xenmem_add_to_physmap_one(
+@@ -2510,8 +2519,17 @@ int xenmem_add_to_physmap_one(
              /* Special pages are simply unhooked from this phys slot. */
              rc = p2m_remove_page(d, gpfn, prev_mfn, PAGE_ORDER_4K);
          else if ( !mfn_eq(mfn, prev_mfn) )
@@ -87,7 +86,7 @@ index 511b251bc339..e539020308cd 100644
      }
  
      /* Unmap from old location, if any. */
-@@ -2551,6 +2569,9 @@ int xenmem_add_to_physmap_one(
+@@ -2553,6 +2571,9 @@ int xenmem_add_to_physmap_one(
      if ( page )
          put_page(page);
  
@@ -97,6 +96,3 @@ index 511b251bc339..e539020308cd 100644
      return rc;
  }
  
--- 
-2.55.0
-

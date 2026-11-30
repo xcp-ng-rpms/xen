@@ -32,7 +32,7 @@
 Summary: Xen is a virtual machine monitor
 Name:    xen
 Version: 4.21.2
-Release: %{?xsrel}.4%{?dist}
+Release: %{?xsrel}.5%{?dist}
 License: GPLv2 and LGPLv2 and MIT and Public Domain
 URL:     https://www.xenproject.org
 Source0: xen-4.21.2.tar.gz
@@ -466,6 +466,11 @@ openssl x509 -pubkey -outform pem -in livepatch.cer -out xen/crypto/signing_key.
 # Format sbat.csv with version/release
 sed -i -e 's/@@VERSION@@/%{version}/g' \
        -e 's/@@RELEASE@@/%{release}/g' xen/arch/x86/sbat.csv
+%if 0%{?xcpng}
+# XCP-ng: replace the inherited XS vendor entry (xen.xs) with our own
+sed -i '/^xen\.xs,/d' xen/arch/x86/sbat.csv
+echo "xen.xcpng,1,XCP-ng,%{name},%{version}-%{release},https://github.com/xcp-ng-rpms/xen/" >> xen/arch/x86/sbat.csv
+%endif
 
 %if ! 0%{?xcpng}
 # XCP-ng: remove support for livepatching support
@@ -1138,6 +1143,9 @@ fi
 %{?_cov_results_package}
 
 %changelog
+* Mon Nov 30 2026 Corentin Oparowski <corentin.oparowski@vates.tech> - 4.21.2-3.5
+- Replace the xen.xs SBAT entry with xen.xcpng
+
 * Thu Oct 08 2026 Julian Vetter <julian.vetter@vates.tech> - 4.21.2-3.4
 - Exclude pv_iommu from non-x86 builds
 

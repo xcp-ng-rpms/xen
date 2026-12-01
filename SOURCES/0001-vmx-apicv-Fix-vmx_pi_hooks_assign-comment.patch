@@ -1,0 +1,35 @@
+From a8030cf1993d41505135d3dbc353e6bb708b4942 Mon Sep 17 00:00:00 2001
+From: Teddy Astie <teddy.astie@vates.tech>
+Date: Tue, 20 Oct 2026 15:53:28 +0200
+Subject: vmx/apicv: Fix vmx_pi_hooks_assign() comment
+
+When the VM is preempted/offline, we're looking to suppress
+the notification (as we're going to resume the guest later on,
+processing any pending interrupt) to avoid needlessy processing
+interrupts in Xen.
+
+That behavior is actually SN=1 and not SN=0 (which makes Xen process
+interrupts).
+
+Fixes: 4b759ce163f4 ("vmx: VT-d posted-interrupt core logic handling")
+Signed-off-by: Teddy Astie <teddy.astie@vates.tech>
+---
+ xen/arch/x86/hvm/vmx/vmx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/xen/arch/x86/hvm/vmx/vmx.c b/xen/arch/x86/hvm/vmx/vmx.c
+index 4954815d9c..7c11c49710 100644
+--- a/xen/arch/x86/hvm/vmx/vmx.c
++++ b/xen/arch/x86/hvm/vmx/vmx.c
+@@ -311,7 +311,7 @@ void vmx_pi_desc_fixup(unsigned int cpu)
+  *  If the VM is currently either preempted or offline (i.e., not running
+  *  because of some reason other than blocking waiting for an interrupt),
+  *  there's nothing Xen can do -- we want the interrupt pending bit set in
+- *  the guest, but we don't want to bother Xen with an interrupt (SN clear).
++ *  the guest, but we don't want to bother Xen with an interrupt (SN set).
+  *
+  * There's a brief window of time between vmx_intr_assist() and checking
+  * softirqs where if an interrupt comes in it may be lost; so we need Xen
+-- 
+2.56.1
+

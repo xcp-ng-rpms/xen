@@ -1,0 +1,90 @@
+From e18c9a29ff12aa312fb5d1012832b40d2ecf8b96 Mon Sep 17 00:00:00 2001
+From: Teddy Astie <teddy.astie@vates.tech>
+Date: Tue, 20 Oct 2026 15:53:32 +0200
+Subject: vmx/apicv: Replace the PI_CSW_{FROM,TO} flags with a boolean
+
+Now that vmx_pi_hooks_deassign() no longer keeps the 'switch_to' hook
+around on its own, both context switch hooks are always enabled and
+disabled together, so there's no point in tracking them separately.
+
+A separate indicator is still needed rather than keying off
+pi_ops.vcpu_block: vmx_pi_hooks_assign() relies on the context switch
+hooks being active before NDST is set up and vcpu_block is installed.
+
+No functional change.
+
+Assisted-by: Claude Opus 5.5
+Signed-off-by: Teddy Astie <teddy.astie@vates.tech>
+---
+ xen/arch/x86/hvm/vmx/vmx.c            | 12 ++++--------
+ xen/arch/x86/include/asm/hvm/domain.h |  3 ++-
+ 2 files changed, 6 insertions(+), 9 deletions(-)
+
+diff --git a/xen/arch/x86/hvm/vmx/vmx.c b/xen/arch/x86/hvm/vmx/vmx.c
+index 45b2d56b08..3a77b6dc6d 100644
+--- a/xen/arch/x86/hvm/vmx/vmx.c
++++ b/xen/arch/x86/hvm/vmx/vmx.c
+@@ -82,10 +82,6 @@ static int cf_check vmx_msr_write_intercept(
+     unsigned int msr, uint64_t msr_content);
+ static void cf_check vmx_invlpg(struct vcpu *v, unsigned long linear);
+ 
+-/* Values for domain's ->arch.hvm_domain.pi_ops.flags. */
+-#define PI_CSW_FROM (1u << 0)
+-#define PI_CSW_TO   (1u << 1)
+-
+ struct vmx_pi_blocking_vcpu {
+     struct list_head     list;
+     spinlock_t           lock;
+@@ -365,7 +361,7 @@ void vmx_pi_hooks_assign(struct domain *d)
+      * This can make sure the PI (especially the NDST feild) is
+      * in proper state when we call vmx_vcpu_block().
+      */
+-    d->arch.hvm.pi_ops.flags = PI_CSW_FROM | PI_CSW_TO;
++    d->arch.hvm.pi_ops.ctxt_switch = true;
+ 
+     for_each_vcpu ( d, v )
+     {
+@@ -403,7 +399,7 @@ void vmx_pi_hooks_deassign(struct domain *d)
+     domain_pause(d);
+ 
+     d->arch.hvm.pi_ops.vcpu_block = NULL;
+-    d->arch.hvm.pi_ops.flags = 0;
++    d->arch.hvm.pi_ops.ctxt_switch = false;
+ 
+     for_each_vcpu ( d, v )
+     {
+@@ -1166,7 +1162,7 @@ static void cf_check vmx_ctxt_switch_from(struct vcpu *v)
+     vmx_restore_host_msrs();
+     vmx_save_dr(v);
+ 
+-    if ( v->domain->arch.hvm.pi_ops.flags & PI_CSW_FROM )
++    if ( v->domain->arch.hvm.pi_ops.ctxt_switch )
+         vmx_pi_switch_from(v);
+ }
+ 
+@@ -1175,7 +1171,7 @@ static void cf_check vmx_ctxt_switch_to(struct vcpu *v)
+     vmx_restore_guest_msrs(v);
+     vmx_restore_dr(v);
+ 
+-    if ( v->domain->arch.hvm.pi_ops.flags & PI_CSW_TO )
++    if ( v->domain->arch.hvm.pi_ops.ctxt_switch )
+         vmx_pi_switch_to(v);
+ }
+ 
+diff --git a/xen/arch/x86/include/asm/hvm/domain.h b/xen/arch/x86/include/asm/hvm/domain.h
+index c45fa0ff2b..65821e0ad3 100644
+--- a/xen/arch/x86/include/asm/hvm/domain.h
++++ b/xen/arch/x86/include/asm/hvm/domain.h
+@@ -52,7 +52,8 @@ struct mem_sharing_domain
+  *     and actually has a physical device assigned .
+  */
+ struct hvm_pi_ops {
+-    unsigned int flags;
++    /* Run the PI hooks upon context switch. */
++    bool ctxt_switch;
+ 
+     /*
+      * Hook into arch_vcpu_block(), which is called
+-- 
+2.56.1
+

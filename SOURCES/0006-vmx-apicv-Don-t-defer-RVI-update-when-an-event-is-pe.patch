@@ -1,0 +1,58 @@
+From 4feb2e2630559a17493d2a76e309c542d9f9c1d6 Mon Sep 17 00:00:00 2001
+From: Teddy Astie <teddy.astie@vates.tech>
+Date: Tue, 20 Oct 2026 15:53:33 +0200
+Subject: vmx/apicv: Don't defer RVI update when an event is pending injection
+
+With virtual interrupt delivery, vmx_intr_assist() bails out early when
+VM_ENTRY_INTR_INFO already holds an event to inject (e.g. a re-injected
+exception, or a #DB from single-stepping an emulated instruction). For
+PIC, NMI and MCE sources it arms the interrupt window, so Xen gets
+another go once the event has been delivered. For LAPIC sources it
+does nothing, leaving RVI stale.
+
+Hardware only delivers virtual interrupts based on RVI, so a LAPIC
+vector which became pending in the same VM exit (synced from the PIR,
+or raised by the emulated instruction itself) isn't seen by the guest
+until some unrelated VM exit runs vmx_intr_assist() again.  That can
+take an arbitrary amount of time if the guest doesn't exit; up to
+~10ms was observed in testing.
+
+There is no need to wait: an event in VM_ENTRY_INTR_INFO doesn't
+prevent RVI from being updated, and hardware evaluates pending virtual
+interrupts once the injected event has been delivered. Only skip the
+early exit for LAPIC sources; the others still need VM_ENTRY_INTR_INFO
+themselves.
+
+Fixes: 25b81a7941d7 ("xen: enable Virtual-interrupt delivery")
+Signed-off-by: Teddy Astie <teddy.astie@vates.tech>
+Assisted-by: Claude Fable 5.1
+---
+ xen/arch/x86/hvm/vmx/intr.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/xen/arch/x86/hvm/vmx/intr.c b/xen/arch/x86/hvm/vmx/intr.c
+index 13bbe8430d..69c9c0e331 100644
+--- a/xen/arch/x86/hvm/vmx/intr.c
++++ b/xen/arch/x86/hvm/vmx/intr.c
+@@ -288,8 +288,17 @@ void vmx_intr_assist(void)
+                 goto out;
+             }
+ 
++            /*
++             * An event already queued for injection only gets in the way of
++             * interrupts which need VM_ENTRY_INTR_INFO themselves.  LAPIC
++             * interrupts are delivered by hardware based on RVI, which can be
++             * updated regardless: the virtual interrupt is then recognised
++             * once the injected event has been delivered, without needing a
++             * further VM exit for Xen to notice the pending vector.
++             */
+             __vmread(VM_ENTRY_INTR_INFO, &intr_info);
+-            if ( intr_info & INTR_INFO_VALID_MASK )
++            if ( (intr_info & INTR_INFO_VALID_MASK) &&
++                 intack.source != hvm_intsrc_lapic )
+             {
+                 if ( (intack.source == hvm_intsrc_pic) ||
+                      (intack.source == hvm_intsrc_nmi) ||
+-- 
+2.56.1
+

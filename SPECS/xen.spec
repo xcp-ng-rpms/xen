@@ -374,6 +374,14 @@ Patch1034: 0001-x86-ACPI-optimise-C3-entry-on-AMD-CPUs.patch
 # libxenstat fix backport
 Patch1035: 0001-tools-libxenstat-don-t-lose-all-VIFs-when-dom0-has-n.patch
 
+# APICv / Interrupt Posting fixes
+Patch1036: 0001-vmx-apicv-Fix-vmx_pi_hooks_assign-comment.patch
+Patch1037: 0002-x86-vlapic-Fix-hardware-virtualized-APIC-state-after.patch
+Patch1038: 0003-vmx-apicv-Don-t-lose-posted-interrupts-while-SN-1.patch
+Patch1039: 0004-vmx-apicv-Fully-deassign-the-PI-hooks-when-the-last-.patch
+Patch1040: 0005-vmx-apicv-Replace-the-PI_CSW_-FROM-TO-flags-with-a-b.patch
+Patch1041: 0006-vmx-apicv-Don-t-defer-RVI-update-when-an-event-is-pe.patch
+
 ExclusiveArch: x86_64
 
 BuildRequires: python3-devel

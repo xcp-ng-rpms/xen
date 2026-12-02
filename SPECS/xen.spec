@@ -382,6 +382,8 @@ Patch1044: 0008-tools-libs-guest-add-XCFLAGS_COMPRESS_LZ4-to-request.patch
 Patch1045: 0001-xg_sr_common-remove-preprocessor-check-on-LZ4-versio.patch
 # Enforce LZ4 migration compression
 Patch1046: 0001-Enforce-migration-LZ4-compression.patch
+# Detect the presence of liblz4
+Patch1047: 0001-tools-configure-Detect-the-presence-of-liblz4.patch
 
 ExclusiveArch: x86_64
 
@@ -1242,6 +1244,7 @@ fi
 - Backport additional patches for cleaner apply of patch 4
 - Remove LZ4 version check in libxenguest save/restore to compile in XCP-ng 8.3
 - Enforce LZ4 migration compression flag in xenguest
+- Backport patch to detect the LZ4 library when building Xen
 
 * Thu Nov 26 2026 Teddy Astie <teddy.astie@vates.tech> - 4.17.7-7.2
 - Temporarily revert viridian patches

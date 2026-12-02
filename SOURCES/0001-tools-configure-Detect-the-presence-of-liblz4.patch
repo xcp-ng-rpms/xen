@@ -1,0 +1,302 @@
+From 683f7d24361932cf39b296c5d46c879a1e13341e Mon Sep 17 00:00:00 2001
+From: Andrew Cooper <andrew.cooper3@citrix.com>
+Date: Tue, 5 May 2026 12:42:00 +0100
+Subject: [PATCH] tools/configure: Detect the presence of liblz4
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+As with other compression libraries, group liblz4 into ZLIB_{CFLAGS,LIBS}.
+
+Add the packages to the Debian Trixie build containers for coverage.
+
+Signed-off-by: Andrew Cooper <andrew.cooper3@citrix.com>
+Reviewed-by: Roger Pau Monné <roger.pau@citrix.com>
+Release-Acked-by: Oleksii Kurochko <oleksii.kurochko@gmail.com>
+(cherry picked from commit 924c0ff17fca4f4527e8076f8d6b88dd39176dc8)
+[context conflicts due to json library]
+Signed-off-by: Lucas Pottier <lucas.pottier@vates.tech>
+
+diff --git a/automation/build/debian/13-arm64v8.dockerfile b/automation/build/debian/13-arm64v8.dockerfile
+new file mode 100644
+index 0000000000..ee9bb841eb
+--- /dev/null
++++ b/automation/build/debian/13-arm64v8.dockerfile
+@@ -0,0 +1,72 @@
++# syntax=docker/dockerfile:1
++FROM --platform=linux/arm64/v8 debian:trixie-slim
++LABEL maintainer.name="The Xen Project"
++LABEL maintainer.email="xen-devel@lists.xenproject.org"
++
++ENV DEBIAN_FRONTEND=noninteractive
++
++RUN <<EOF
++#!/bin/bash
++    set -eu
++
++    useradd --create-home user
++
++    apt-get update
++
++    DEPS=(
++        # Xen
++        bison
++        build-essential
++        checkpolicy
++        flex
++
++        # Tools (general)
++        ca-certificates
++        cpio
++        git-core
++        pkg-config
++        wget
++        # libxenguest dombuilder
++        libbz2-dev
++        liblz4-dev
++        liblzma-dev
++        liblzo2-dev
++        libzstd-dev
++        zlib1g-dev
++        # libacpi
++        acpica-tools
++        # libxl
++        libfdt-dev
++        libjson-c-dev
++        uuid-dev
++        # xentop
++        libncurses5-dev
++        # Python bindings
++        python3-dev
++        python3-setuptools
++        # Golang bindings
++        golang-go
++        # Ocaml bindings/oxenstored
++        ocaml-nox
++        ocaml-findlib
++
++        # for test phase, qemu-* jobs
++        busybox-static
++        curl
++        device-tree-compiler
++        expect
++        file
++        ipxe-qemu
++        ovmf
++        qemu-system-aarch64
++        u-boot-qemu
++        u-boot-tools
++    )
++
++    apt-get -y --no-install-recommends install "${DEPS[@]}"
++
++    rm -rf /var/lib/apt/lists*
++EOF
++
++USER user
++WORKDIR /build
+diff --git a/automation/build/debian/13-x86_64.dockerfile b/automation/build/debian/13-x86_64.dockerfile
+new file mode 100644
+index 0000000000..e0a7225952
+--- /dev/null
++++ b/automation/build/debian/13-x86_64.dockerfile
+@@ -0,0 +1,73 @@
++# syntax=docker/dockerfile:1
++FROM --platform=linux/amd64 debian:trixie-slim
++LABEL maintainer.name="The Xen Project"
++LABEL maintainer.email="xen-devel@lists.xenproject.org"
++
++ENV DEBIAN_FRONTEND=noninteractive
++
++RUN <<EOF
++#!/bin/bash
++    set -eu
++
++    useradd --create-home user
++
++    apt-get update
++
++    DEPS=(
++        # Xen
++        bison
++        build-essential
++        checkpolicy
++        clang
++        flex
++
++        # Tools (general)
++        ca-certificates
++        cpio
++        git-core
++        pkg-config
++        wget
++        # libxenguest dombuilder
++        libbz2-dev
++        liblz4-dev
++        liblzma-dev
++        liblzo2-dev
++        libzstd-dev
++        zlib1g-dev
++        # libacpi
++        acpica-tools
++        # libxl
++        uuid-dev
++        libnl-3-dev
++        libyajl-dev
++        # RomBIOS
++        bcc
++        bin86
++        # xentop
++        libncurses5-dev
++        # Python bindings
++        python3-dev
++        python3-setuptools
++        # Golang bindings
++        golang-go
++        # Ocaml bindings/oxenstored
++        ocaml-nox
++        ocaml-findlib
++
++        # for test phase, qemu-* jobs
++        busybox-static
++        expect
++        ovmf
++        qemu-system-x86
++
++        # for build-each-commit-gcc
++        ccache
++    )
++
++    apt-get -y --no-install-recommends install "${DEPS[@]}"
++
++    rm -rf /var/lib/apt/lists*
++EOF
++
++USER user
++WORKDIR /build
+diff --git a/tools/configure b/tools/configure
+index 288ead6c1d..8832726623 100755
+--- a/tools/configure
++++ b/tools/configure
+@@ -640,6 +640,8 @@ PTHREAD_CFLAGS
+ EXTFS_LIBS
+ ZLIB_LIBS
+ ZLIB_CFLAGS
++liblz4_LIBS
++liblz4_CFLAGS
+ libzstd_LIBS
+ libzstd_CFLAGS
+ FETCHER
+@@ -859,6 +861,8 @@ pixman_CFLAGS
+ pixman_LIBS
+ libzstd_CFLAGS
+ libzstd_LIBS
++liblz4_CFLAGS
++liblz4_LIBS
+ LIBNL3_CFLAGS
+ LIBNL3_LIBS'
+ 
+@@ -1611,6 +1615,9 @@ Some influential environment variables:
+               C compiler flags for libzstd, overriding pkg-config
+   libzstd_LIBS
+               linker flags for libzstd, overriding pkg-config
++  liblz4_CFLAGS
++              C compiler flags for liblz4, overriding pkg-config
++  liblz4_LIBS linker flags for liblz4, overriding pkg-config
+   LIBNL3_CFLAGS
+               C compiler flags for LIBNL3, overriding pkg-config
+   LIBNL3_LIBS linker flags for LIBNL3, overriding pkg-config
+@@ -8829,6 +8836,78 @@ $as_echo "yes" >&6; }
+      ZLIB_LIBS="$ZLIB_LIBS $libzstd_LIBS"
+ fi
+ 
++pkg_failed=no
++{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for liblz4" >&5
++printf %s "checking for liblz4... " >&6; }
++
++if test -n "$liblz4_CFLAGS"; then
++    pkg_cv_liblz4_CFLAGS="$liblz4_CFLAGS"
++ elif test -n "$PKG_CONFIG"; then
++    if test -n "$PKG_CONFIG" && \
++    { { printf "%s\n" "$as_me:${as_lineno-$LINENO}: \$PKG_CONFIG --exists --print-errors \"liblz4\""; } >&5
++  ($PKG_CONFIG --exists --print-errors "liblz4") 2>&5
++  ac_status=$?
++  printf "%s\n" "$as_me:${as_lineno-$LINENO}: \$? = $ac_status" >&5
++  test $ac_status = 0; }; then
++  pkg_cv_liblz4_CFLAGS=`$PKG_CONFIG --cflags "liblz4" 2>/dev/null`
++		      test "x$?" != "x0" && pkg_failed=yes
++else
++  pkg_failed=yes
++fi
++ else
++    pkg_failed=untried
++fi
++if test -n "$liblz4_LIBS"; then
++    pkg_cv_liblz4_LIBS="$liblz4_LIBS"
++ elif test -n "$PKG_CONFIG"; then
++    if test -n "$PKG_CONFIG" && \
++    { { printf "%s\n" "$as_me:${as_lineno-$LINENO}: \$PKG_CONFIG --exists --print-errors \"liblz4\""; } >&5
++  ($PKG_CONFIG --exists --print-errors "liblz4") 2>&5
++  ac_status=$?
++  printf "%s\n" "$as_me:${as_lineno-$LINENO}: \$? = $ac_status" >&5
++  test $ac_status = 0; }; then
++  pkg_cv_liblz4_LIBS=`$PKG_CONFIG --libs "liblz4" 2>/dev/null`
++		      test "x$?" != "x0" && pkg_failed=yes
++else
++  pkg_failed=yes
++fi
++ else
++    pkg_failed=untried
++fi
++
++
++
++if test $pkg_failed = yes; then
++   	{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
++printf "%s\n" "no" >&6; }
++
++if $PKG_CONFIG --atleast-pkgconfig-version 0.20; then
++        _pkg_short_errors_supported=yes
++else
++        _pkg_short_errors_supported=no
++fi
++        if test $_pkg_short_errors_supported = yes; then
++	        liblz4_PKG_ERRORS=`$PKG_CONFIG --short-errors --print-errors --cflags --libs "liblz4" 2>&1`
++        else
++	        liblz4_PKG_ERRORS=`$PKG_CONFIG --print-errors --cflags --libs "liblz4" 2>&1`
++        fi
++	# Put the nasty error message in config.log where it belongs
++	echo "$liblz4_PKG_ERRORS" >&5
++
++	true
++elif test $pkg_failed = untried; then
++     	{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: no" >&5
++printf "%s\n" "no" >&6; }
++	true
++else
++	liblz4_CFLAGS=$pkg_cv_liblz4_CFLAGS
++	liblz4_LIBS=$pkg_cv_liblz4_LIBS
++        { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: yes" >&5
++printf "%s\n" "yes" >&6; }
++	ZLIB_CFLAGS="$ZLIB_CFLAGS -DHAVE_LZ4 $liblz4_CFLAGS"
++     ZLIB_LIBS="$ZLIB_LIBS $liblz4_LIBS"
++fi
++
+ 
+ 
+ ac_fn_c_check_header_mongrel "$LINENO" "ext2fs/ext2fs.h" "ac_cv_header_ext2fs_ext2fs_h" "$ac_includes_default"
+diff --git a/tools/configure.ac b/tools/configure.ac
+index c907a7c1c0..41f60c5d94 100644
+--- a/tools/configure.ac
++++ b/tools/configure.ac
+@@ -412,6 +412,10 @@ PKG_CHECK_MODULES([libzstd], [libzstd],
+     [ZLIB_CFLAGS="$ZLIB_CFLAGS -DHAVE_ZSTD $libzstd_CFLAGS"
+      ZLIB_LIBS="$ZLIB_LIBS $libzstd_LIBS"],
+     [true])
++PKG_CHECK_MODULES([liblz4], [liblz4],
++    [ZLIB_CFLAGS="$ZLIB_CFLAGS -DHAVE_LZ4 $liblz4_CFLAGS"
++     ZLIB_LIBS="$ZLIB_LIBS $liblz4_LIBS"],
++    [true])
+ AC_SUBST([ZLIB_CFLAGS])
+ AC_SUBST([ZLIB_LIBS])
+ AX_CHECK_EXTFS

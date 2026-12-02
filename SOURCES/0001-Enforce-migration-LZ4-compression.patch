@@ -1,0 +1,40 @@
+From f871bec9f35ff16a612d5687b8c35e943f8319ad Mon Sep 17 00:00:00 2001
+From: Lucas Pottier <lucas.pottier@vates.tech>
+Date: Wed, 2 Dec 2026 10:33:25 +0100
+Subject: [PATCH] Enforce migration LZ4 compression
+
+Force the XCFLAGS_COMPRESS_LZ4 flag on in xenguest to set the domain
+save compression to LZ4. This is a quick way to compare performance with
+the latest Xen release in XCP-ng/XenServer, by bypassing XAPI
+modifications to introduce a LZ4 compression option.
+Migration now always fails when the source or destination domain are not
+built with liblz4.
+
+Signed-off-by: Lucas Pottier <lucas.pottier@vates.tech>
+
+diff --git a/tools/libs/guest/xg_sr_save.c b/tools/libs/guest/xg_sr_save.c
+index 4847d1297c..339d05d71e 100644
+--- a/tools/libs/guest/xg_sr_save.c
++++ b/tools/libs/guest/xg_sr_save.c
+@@ -1194,6 +1194,7 @@ int xc_domain_save(xc_interface *xch, int io_fd, uint32_t dom,
+     {
+ #if defined(XG_SR_LZ4)
+         ctx.save.compression = XC_SR_COMPRESS_LZ4;
++        DPRINTF("save compression set to LZ4");
+ #else
+         ERROR("XCFLAGS_COMPRESS_LZ4 requested but libxenguest was built without a supported liblz4");
+         errno = EOPNOTSUPP;
+diff --git a/tools/xenguest/xenguest.c b/tools/xenguest/xenguest.c
+index c45f59e52b..8cc3387f43 100644
+--- a/tools/xenguest/xenguest.c
++++ b/tools/xenguest/xenguest.c
+@@ -412,6 +412,9 @@ static void do_save(void)
+ {
+     if ( domid == -1 || opt_fd == -1 )
+         xg_fatal("xenguest: missing command line options\n");
++    
++    /* enforce migration LZ4 compression for quick testing */
++    opt_flags |= XCFLAGS_COMPRESS_LZ4;
+ 
+     stub_xc_domain_save(opt_fd, opt_flags);
+ 

@@ -250,6 +250,15 @@ Patch1001: xenguest-xg_emu-mem_pnode.patch
 # Viridian for >64 vCPUs
 Patch1003: 0002-xenguest-Support-Viridian-flags-for-64-vCPUs.patch
 
+# Intel Digital Thermal Sensors
+Patch1004: dts-0001-x86-cpu-policy-move-invocation-of-recalculate_misc.patch
+Patch1005: dts-0002-x86-cpu-policy-define-bits-of-leaf-6.patch
+Patch1006: dts-0003-x86-platform-Expose-DTS-sensors-MSR.patch
+Patch1007: dts-0004-x86-platform-Adjust-temperature-sensors-MSRs.patch
+Patch1008: dts-0005-libxc-Report-EINVAL-in-invalid-xc_resource_op-use.patch
+Patch1009: dts-0006-xenpm-Use-EXIT_-SUCCESS-FAILURE-instead-of-errno-as-.patch
+Patch1010: dts-0007-xenpm-Add-get-core-temp-subcommand.patch
+
 # ARM patches
 Patch2000: common-exclude-pv_iommu-from-non-x86-builds.patch
 
@@ -1188,10 +1197,10 @@ fi
 %{?_cov_results_package}
 
 %changelog
-* Wed Dec 02 2026 Teddy Astie <teddy.astie@vates.tech> - 4.21.2-11.1 - WIP
-- Rebased, but our patchqueue must be updated in next commit
-# - Patch 0001-xenguest-Apply-hcall_ipi-setting-from-xenstore.patch dropped, stale.
-# - XCP-ng patches re-diffed to apply on the new sources.
+* Wed Dec 02 2026 Teddy Astie <teddy.astie@vates.tech> - 4.21.2-11.1
+- Backport Intel DTS support.
+- Patch 0001-xenguest-Apply-hcall_ipi-setting-from-xenstore.patch dropped, stale.
+- XCP-ng patches re-diffed to apply on the new sources.
 - Rebase on upstream 4.21.2-11 package.
 - *** Upstream changelog ***
   * Thu Nov 26 2026 Andrew Cooper <andrew.cooper3@citrix.com> - 4.21.2-11

@@ -1,3 +1,14 @@
+From 6f9d907859a329fa3d921d627b5ee490ceb898f6 Mon Sep 17 00:00:00 2001
+From: Teddy Astie <teddy.astie@vates.tech>
+Date: Wed, 2 Dec 2026 11:50:39 +0100
+Subject: Disable lockdown by default
+
+(from xcpng-no-default-lockdown.patch)
+---
+ buildconfigs/config-debug   | 2 +-
+ buildconfigs/config-release | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
 diff --git a/buildconfigs/config-debug b/buildconfigs/config-debug
 index 36b8b77ae4..ac6ab86d4a 100644
 --- a/buildconfigs/config-debug
@@ -24,3 +35,6 @@ index 644bd4e493..efdbf8bb11 100644
  # end of Common Features
  
  #
+-- 
+2.56.1
+

@@ -1,7 +1,7 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From b5aed0d99e35ccd9ca00542b9c5bb6139301827f Mon Sep 17 00:00:00 2001
 From: Tu Dinh <ngoc-tu.dinh@vates.tech>
 Date: Sun, 16 Aug 2026 14:21:24 +0000
-Subject: [PATCH] xenguest: Support Viridian flags for >64 vCPUs
+Subject: xenguest: Support Viridian flags for >64 vCPUs
 
 Add hcall_ipi whose code is present, but is not exposed via xenstore.
 
@@ -10,21 +10,24 @@ for Windows guests. Set these flags according to Xen recommendations as
 documented in xl.cfg.
 
 Signed-off-by: Tu Dinh <ngoc-tu.dinh@vates.tech>
+---
+ tools/xenguest/xenguest_stubs.c | 41 ++++++++++++++++++++++++++++++---
+ 1 file changed, 38 insertions(+), 3 deletions(-)
 
 diff --git a/tools/xenguest/xenguest_stubs.c b/tools/xenguest/xenguest_stubs.c
-index f8f67fe8d83e..fe76055580f9 100644
+index 26dd8dcec5..911c491249 100644
 --- a/tools/xenguest/xenguest_stubs.c
 +++ b/tools/xenguest/xenguest_stubs.c
-@@ -73,6 +73,8 @@ struct flags {
-     int viridian_crash_ctl;
+@@ -74,6 +74,8 @@ struct flags {
      int viridian_stimer;
      int viridian_hcall_ipi;
+     int viridian_stimer_direct;
 +    int viridian_ex_processor_masks;
 +    int viridian_no_vp_limit;
      int pae;
      int acpi;
      int apic;
-@@ -377,7 +379,7 @@ static void get_flags(struct flags *f)
+@@ -378,7 +380,7 @@ static void get_flags(struct flags *f)
  {
      char *tmp;
      int n;
@@ -33,10 +36,10 @@ index f8f67fe8d83e..fe76055580f9 100644
  
      if ( xc_domain_getinfo_single(xch, domid, &f->dominfo) < 0 )
          failwith_oss_xc("xc_domain_getinfo");
-@@ -400,6 +402,12 @@ static void get_flags(struct flags *f)
-     f->viridian_crash_ctl = xenstore_get("platform/viridian_crash_ctl");
+@@ -402,6 +404,12 @@ static void get_flags(struct flags *f)
      f->viridian_stimer = xenstore_get_value(&stimer_set, "platform/viridian_stimer");
      f->viridian_hcall_ipi = xenstore_get("platform/viridian_hcall_ipi");
+     f->viridian_stimer_direct = xenstore_get("platform/viridian_stimer_direct");
 +    f->viridian_ex_processor_masks =
 +        xenstore_get_value(&ex_processor_masks_set,
 +                           "platform/viridian_ex_processor_masks");
@@ -46,7 +49,7 @@ index f8f67fe8d83e..fe76055580f9 100644
  
      /*
       * For vGPU-enabled VMs, it is unsafe to migrate VMs with time_ref_count
-@@ -414,6 +422,20 @@ static void get_flags(struct flags *f)
+@@ -416,6 +424,20 @@ static void get_flags(struct flags *f)
          f->viridian_stimer = 1;
      }
  
@@ -67,23 +70,23 @@ index f8f67fe8d83e..fe76055580f9 100644
      f->apic     = xenstore_get("platform/apic");
      f->pae      = xenstore_get("platform/pae");
      f->nx       = xenstore_get("platform/nx");
-@@ -482,10 +504,12 @@ static void get_flags(struct flags *f)
-             f->nomigrate, f->timeoffset, f->mmio_size);
+@@ -485,11 +507,12 @@ static void get_flags(struct flags *f)
      xg_info("viridian: %d, time_ref_count: %d, reference_tsc: %d "
              "hcall_remote_tlb_flush: %d apic_assist: %d "
--            "crash_ctl: %d stimer: %d hcall_ipi: %d\n",
-+            "crash_ctl: %d stimer: %d hcall_ipi: %d "
-+            "ex_processor_masks: %d no_vp_limit: %d\n",
+             "crash_ctl: %d stimer: %d hcall_ipi: %d "
+-            "stimer_direct: %d\n",
++            "stimer_direct: %d ex_processor_masks: %d no_vp_limit: %d\n",
              f->viridian, f->viridian_time_ref_count, f->viridian_reference_tsc,
              f->viridian_hcall_remote_tlb_flush, f->viridian_apic_assist,
--            f->viridian_crash_ctl, f->viridian_stimer, f->viridian_hcall_ipi);
-+            f->viridian_crash_ctl, f->viridian_stimer, f->viridian_hcall_ipi,
-+            f->viridian_ex_processor_masks, f->viridian_no_vp_limit);
+             f->viridian_crash_ctl, f->viridian_stimer, f->viridian_hcall_ipi,
+-            f->viridian_stimer_direct);
++            f->viridian_stimer_direct, f->viridian_ex_processor_masks,
++            f->viridian_no_vp_limit);
  
      for ( n = 0; n < f->vcpus; n++ )
          xg_info("vcpu/%d/affinity:%s\n",
-@@ -893,6 +917,18 @@ static void hvm_set_viridian_features(struct flags *f)
-         feature_mask |= HVMPV_hcall_ipi;
+@@ -903,6 +926,18 @@ static void hvm_set_viridian_features(struct flags *f)
+         feature_mask |= HVMPV_synic | HVMPV_stimer | HVMPV_stimer_direct;
      }
  
 +    if ( f->viridian_ex_processor_masks )
@@ -101,3 +104,6 @@ index f8f67fe8d83e..fe76055580f9 100644
      xc_set_hvm_param(xch, domid, HVM_PARAM_VIRIDIAN, feature_mask);
  }
  
+-- 
+2.56.1
+

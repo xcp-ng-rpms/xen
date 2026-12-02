@@ -248,7 +248,6 @@ Patch1001: xenguest-xg_emu-mem_pnode.patch
 %endif
 
 # Viridian for >64 vCPUs
-Patch1002: 0001-xenguest-Apply-hcall_ipi-setting-from-xenstore.patch
 Patch1003: 0002-xenguest-Support-Viridian-flags-for-64-vCPUs.patch
 
 # ARM patches
@@ -1191,6 +1190,8 @@ fi
 %changelog
 * Wed Dec 02 2026 Teddy Astie <teddy.astie@vates.tech> - 4.21.2-11.1 - WIP
 - Rebased, but our patchqueue must be updated in next commit
+# - Patch 0001-xenguest-Apply-hcall_ipi-setting-from-xenstore.patch dropped, stale.
+# - XCP-ng patches re-diffed to apply on the new sources.
 - Rebase on upstream 4.21.2-11 package.
 - *** Upstream changelog ***
   * Thu Nov 26 2026 Andrew Cooper <andrew.cooper3@citrix.com> - 4.21.2-11

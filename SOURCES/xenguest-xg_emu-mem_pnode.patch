@@ -1,7 +1,7 @@
-From 815e20e1904c51bf1233af086bccf326977fa4b9 Mon Sep 17 00:00:00 2001
+From 721185244da497a0c0f7e6b67af264e4c9d6f20c Mon Sep 17 00:00:00 2001
 From: Julian Vetter <julian.vetter@vates.tech>
 Date: Tue, 23 Jun 2026 11:24:02 +0200
-Subject: [PATCH] Add mem_pnode support to xenguest EMP path (xg_emu.c)
+Subject: Add mem_pnode support to xenguest EMP path (xg_emu.c)
 
 xenguest.patch added mem_pnode to the CLI option parser and the
 build/restore paths. However the EMP server path (used by
@@ -50,5 +50,5 @@ index 959ba6cf1e..f1cfd192ed 100644
      {"vgpu",         bool_type, .a_bool = &opt_vgpu},
      {}
 -- 
-2.53.0
+2.56.1
 

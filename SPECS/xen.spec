@@ -1,6 +1,6 @@
-%global package_speccommit bcbe416b2a19fdbe32031ad74572b02032a5daa4
+%global package_speccommit a06b3e623107521201691520f836c88c018d30e1
 %global usver 4.21.2
-%global xsver 3
+%global xsver 11
 %global xsrel %{xsver}%{?xscount}%{?xshash}
 # -*- rpm-spec -*-
 
@@ -9,7 +9,7 @@
 
 # Hypervisor release.  Should match the tag in the repository and would be in
 # the Release field if it weren't for the %%{xsrel} automagic.
-%global hv_rel 3
+%global hv_rel 11
 
 # Full hash from the HEAD commit of this repo during processing, usually
 # provided by the environment.  Default to ??? if not set.
@@ -46,141 +46,195 @@ Patch7: backport-fc203d45b67c.patch
 Patch8: backport-cd91b44b5787.patch
 Patch9: backport-21ef12591a8d.patch
 Patch10: backport-1cefa774195b.patch
-Patch11: xsa509.patch
-Patch12: xsa510.patch
-Patch13: xsa511-4.21.patch
-Patch14: xsa512-1.patch
-Patch15: xsa512-2.patch
-Patch16: backport-dcfcc4acabf9.patch
-Patch17: backport-8b7a72f4d3a5.patch
-Patch18: backport-7672602df6c0.patch
-Patch19: backport-04ebc7b527a7.patch
-Patch20: backport-f34c96528110.patch
-Patch21: backport-a76278016ef7.patch
-Patch22: backport-c42bb919d5aa.patch
-Patch23: backport-83a784a15b47.patch
-Patch24: backport-e1604ea82700.patch
-Patch25: backport-009401506e3d.patch
-Patch26: backport-36522685435f.patch
-Patch27: backport-48054287a840.patch
-Patch28: backport-286059a3bbc7.patch
-Patch29: backport-924c0ff17fca.patch
-Patch30: backport-38492dc098a1.patch
-Patch31: backport-95f6f06fa053.patch
-Patch32: backport-261a2f51df86.patch
-Patch33: backport-ffe7a07597b4.patch
-Patch34: backport-2f4818442071.patch
-Patch35: backport-a89ca7890165.patch
-Patch36: backport-519bf1f8f3bb.patch
-Patch37: backport-0fbf40089a6f.patch
-Patch38: backport-77e03ac856b3.patch
-Patch39: backport-42ef7f610653.patch
-Patch40: backport-32204e8e194b.patch
-Patch41: backport-dfb11094ae58.patch
-Patch42: backport-72927fc6f7e8.patch
-Patch43: backport-03851197a7b2.patch
-Patch44: backport-85bdb67eaa53.patch
-Patch45: backport-fdeba9d55fe4.patch
-Patch46: backport-50e7b8a32dcb.patch
-Patch47: backport-44adbac3c7a6.patch
-Patch48: backport-a91d1616d835.patch
-Patch49: backport-9b0adb928c63.patch
-Patch50: backport-0f133c8c7375.patch
-Patch51: 0006-x86-vpt-fix-injection-to-remote-vCPU.patch
-Patch52: quirk-pci-phantom-function-devices.patch
-Patch53: 0002-libxc-retry-shadow-ops-if-EBUSY-is-returned.patch
-Patch54: avoid-gnt-unmap-tlb-flush-if-not-accessed.patch
-Patch55: 0001-libxl-Don-t-insert-PCI-device-into-xenstore-for-HVM-.patch
-Patch56: livepatch-ignore-duplicate-new.patch
-Patch57: 0002-sched-Remove-dependency-on-__LINE__-for-release-buil.patch
-Patch58: pygrub-Ignore-GRUB2-if-statements.patch
-Patch59: libfsimage-Add-support-for-btrfs.patch
-Patch60: quiet-broke-irq-affinity.patch
-Patch61: xen-hide-AVX512-on-SKX-by-default.patch
-Patch62: 0001-common-page_alloc-don-t-idle-scrub-before-microcode-.patch
-Patch63: tlb-flush-2.patch
-Patch64: xen-tweak-cmdline-defaults.patch
-Patch65: tweak-iommu-policy.patch
-Patch66: tweak-sc-policy.patch
-Patch67: disable-core-parking.patch
-Patch68: remove-info-leak.patch
-Patch69: strip_efi.patch
-Patch70: 0001-x86-mm-partially-revert-37201c62-make-logdirty-and-i.patch
-Patch71: hitachi-driver-domain-ssid.patch
-Patch72: xen-define-offsets-for-kdump.patch
-Patch73: xen-scheduler-auto-privdom-weight.patch
-Patch74: xen-hvm-disable-tsc-ramping.patch
-Patch75: xen-default-cpufreq-governor-to-performance-on-intel.patch
-Patch76: i8259-timers-pick-online-vcpu.patch
-Patch77: revert-ca2eee92df44.patch
-Patch78: libxc-cpuid-cores_per_socket.patch
-Patch79: libxc-cpu-clear-deps.patch
-Patch80: libxc-cpu-policies.patch
-Patch81: max-featureset-compat.patch
-Patch82: pygrub-add-disk-as-extra-group.patch
-Patch83: pygrub-add-default-and-extra-args.patch
-Patch84: pygrub-always-boot-default.patch
-Patch85: pygrub-friendly-no-fs.patch
-Patch86: pygrub-default-xenmobile-kernel.patch
-Patch87: pygrub-blacklist-support.patch
-Patch88: oem-bios-xensource.patch
-Patch89: misc-log-guest-consoles.patch
-Patch90: track-nonaffine-time.patch
-Patch91: mixed-domain-runstates.patch
-Patch92: xenguest.patch
-Patch93: xen-vmdebug.patch
-Patch94: 0005-xen-page_alloc-Implement-per-NUMA-node-outstandin.patch
-Patch95: tools-xc_domain_claim_pages_node.patch
-Patch96: add-domain_adjust_tot_pages-param.patch
-Patch97: add-domain-node_tot_pages.patch
-Patch98: tools-xc_domain_numa_get_node_pages.patch
-Patch99: add-avail_node_heap_pages-param.patch
-Patch100: ocaml-numa_get_distances.patch
-Patch101: tools-xc_numa_meminfo.patch
-Patch102: 0001-x86-hvmloader-account-for-external-components-consum.patch
-Patch103: oxenstore-censor-sensitive-data.patch
-Patch104: oxenstore-large-packets.patch
-Patch105: nvidia-vga.patch
-Patch106: hvmloader-disable-pci-option-rom-loading.patch
-Patch107: xen-force-software-vmcs-shadow.patch
-Patch108: 0001-x86-vvmx-add-initial-PV-EPT-support-in-L0.patch
-Patch109: use-msr-ll-instead-of-vmcs-efer.patch
-Patch110: revert-4a7e71aa0851-partial.patch
-Patch111: add-pv-iommu-headers.patch
-Patch112: add-pv-iommu-local-domain-ops.patch
-Patch113: add-pv-iommu-foreign-support.patch
-Patch114: upstream-pv-iommu-tools.patch
-Patch115: Add-PV-IOMMU-elf-note.patch
-Patch116: xen-spec-ctrl-utility.patch
-Patch117: vtpm-ppi-acpi-dsm.patch
-Patch118: add-sbat-section.patch
-Patch119: align_all_sections_to_4kb.patch
-Patch120: 0006-discard-.text.header-for-PE-binary.patch
-Patch121: 0007-discard-multiboot-related-entry-code.patch
-Patch122: 0009-avoid-a-relocation-in-efi_arch_post_exit_boot.patch
-Patch123: split-init-section.patch
-Patch124: move-trampoline-to-data-section.patch
-Patch125: correct-sections-permissions.patch
-Patch126: add-lockdown-mode.patch
-Patch127: disallow-most-command-line-options.patch
-Patch128: x86-kexec-add-digest-checks.patch
-Patch129: x86-kexec-rename-setup_header-to-bzimage_header.patch
-Patch130: x86-kexec-add-new-struct-kimage_segment.patch
-Patch131: x86-kexec-Support-non-page-aligned-kexec-segments.patch
-Patch132: x86-kexec-Implement-new-EFI-load-type.patch
-Patch133: x86-kexec-Pass-boot-params-directly-to-new-kernel.patch
-Patch134: x86-kexec-Zero-GPRs-before-entering-new-kernel.patch
-Patch135: kexec-block-other-load-types.patch
-Patch136: livepatch-embed-public-key.patch
-Patch137: livepatch-check-payload-signatures.patch
-Patch138: domctl-to-allow-pci-config-access.patch
-Patch139: prevent-device-assign-to-dom0.patch
-Patch140: pci-cache-bars.patch
-Patch141: restrict-arbitrary-ioport-mapping.patch
-Patch142: restrict-arbitrary-iomem-mapping.patch
-Patch143: elf-note-filtering.patch
-Patch144: skip-flask-call.patch
-Patch145: public-abi.patch
+Patch11: backport-d9dbb246713e.patch
+Patch12: backport-e350834c3514.patch
+Patch13: backport-391bc11a8680.patch
+Patch14: backport-b414b465a6e6.patch
+Patch15: backport-6714207b3979.patch
+Patch16: backport-93b05680e3ee.patch
+Patch17: backport-d00962f021be.patch
+Patch18: backport-83f221c3cdff.patch
+Patch19: backport-c3f3cf3ef316.patch
+Patch20: backport-5b0b6d22a105.patch
+Patch21: backport-d1ffc74c5d93.patch
+Patch22: backport-c9fb796c76c6.patch
+Patch23: backport-6dbf89d69b31.patch
+Patch24: backport-b5ea2c366779.patch
+Patch25: backport-ed1f8d8deea6.patch
+Patch26: backport-ddb3e7acdf3d.patch
+Patch27: backport-19c8f4d083e4.patch
+Patch28: backport-5260b518c4b4.patch
+Patch29: backport-25c745555f8c.patch
+Patch30: backport-58aaffa7a263.patch
+Patch31: backport-39d1a6794c27.patch
+Patch32: backport-0e41d50ed218.patch
+Patch33: backport-902aebd011e2.patch
+Patch34: backport-4f49e42b031e.patch
+Patch35: backport-fd69d37ac584.patch
+Patch36: backport-69c8648a619f.patch
+Patch37: backport-8cdb4e333cc3.patch
+Patch38: backport-2c529f1d8788.patch
+Patch39: backport-cf4fe3f5e183.patch
+Patch40: backport-ac828faa0ad9.patch
+Patch41: backport-6db96d2ae50f.patch
+Patch42: backport-6ef55592aff9.patch
+Patch43: backport-efcb51aac482.patch
+Patch44: backport-ba3b87fcb616.patch
+Patch45: backport-95bdc1a97189.patch
+Patch46: backport-9acf6bcf7552.patch
+Patch47: backport-900d247a6e0e.patch
+Patch48: backport-cdf8224bd213.patch
+Patch49: backport-e71bc7bda974.patch
+Patch50: backport-b16256719155.patch
+Patch51: backport-f16dd43d077a.patch
+Patch52: backport-f9a6ba6ed341.patch
+Patch53: backport-e92e2a4fdde7.patch
+Patch54: backport-58d3a11de4f2.patch
+Patch55: backport-cafc30da2cdb.patch
+Patch56: backport-e8cc01dfb36c.patch
+Patch57: backport-dcfcc4acabf9.patch
+Patch58: backport-8b7a72f4d3a5.patch
+Patch59: backport-7672602df6c0.patch
+Patch60: backport-04ebc7b527a7.patch
+Patch61: backport-f34c96528110.patch
+Patch62: backport-a76278016ef7.patch
+Patch63: backport-c42bb919d5aa.patch
+Patch64: backport-83a784a15b47.patch
+Patch65: backport-e1604ea82700.patch
+Patch66: backport-009401506e3d.patch
+Patch67: backport-36522685435f.patch
+Patch68: backport-48054287a840.patch
+Patch69: backport-286059a3bbc7.patch
+Patch70: backport-924c0ff17fca.patch
+Patch71: backport-38492dc098a1.patch
+Patch72: backport-95f6f06fa053.patch
+Patch73: backport-261a2f51df86.patch
+Patch74: backport-ffe7a07597b4.patch
+Patch75: backport-2f4818442071.patch
+Patch76: backport-a89ca7890165.patch
+Patch77: backport-519bf1f8f3bb.patch
+Patch78: backport-0fbf40089a6f.patch
+Patch79: backport-77e03ac856b3.patch
+Patch80: backport-00a659a26c8b.patch
+Patch81: backport-42ef7f610653.patch
+Patch82: backport-32204e8e194b.patch
+Patch83: backport-dfb11094ae58.patch
+Patch84: backport-72927fc6f7e8.patch
+Patch85: backport-03851197a7b2.patch
+Patch86: backport-85bdb67eaa53.patch
+Patch87: backport-fdeba9d55fe4.patch
+Patch88: backport-50e7b8a32dcb.patch
+Patch89: backport-44adbac3c7a6.patch
+Patch90: backport-a91d1616d835.patch
+Patch91: backport-9b0adb928c63.patch
+Patch92: backport-0f133c8c7375.patch
+Patch93: backport-6acdfad3da51.patch
+Patch94: backport-e1ddc74203d9.patch
+Patch95: backport-04670075bc0d.patch
+Patch96: backport-f3a525c25932.patch
+Patch97: backport-d60f9e94af94.patch
+Patch98: backport-5568f715e99c.patch
+Patch99: backport-5ec86c22b4b3.patch
+Patch100: backport-1bb05cbdf650.patch
+Patch101: backport-0c53660c1cf3.patch
+Patch102: backport-6cc888c6f5e1.patch
+Patch103: backport-1dcde9049300.patch
+Patch104: backport-9f8ebe9f46ce.patch
+Patch105: backport-b90dee291e0d.patch
+Patch106: backport-43f828b482eb.patch
+Patch107: backport-f460efb764c6.patch
+Patch108: 0006-x86-vpt-fix-injection-to-remote-vCPU.patch
+Patch109: quirk-pci-phantom-function-devices.patch
+Patch110: 0002-libxc-retry-shadow-ops-if-EBUSY-is-returned.patch
+Patch111: avoid-gnt-unmap-tlb-flush-if-not-accessed.patch
+Patch112: 0001-libxl-Don-t-insert-PCI-device-into-xenstore-for-HVM-.patch
+Patch113: livepatch-ignore-duplicate-new.patch
+Patch114: 0002-sched-Remove-dependency-on-__LINE__-for-release-buil.patch
+Patch115: pygrub-Ignore-GRUB2-if-statements.patch
+Patch116: libfsimage-Add-support-for-btrfs.patch
+Patch117: quiet-broke-irq-affinity.patch
+Patch118: xen-hide-AVX512-on-SKX-by-default.patch
+Patch119: 0001-common-page_alloc-don-t-idle-scrub-before-microcode-.patch
+Patch120: tlb-flush-2.patch
+Patch121: xen-tweak-cmdline-defaults.patch
+Patch122: tweak-iommu-policy.patch
+Patch123: tweak-sc-policy.patch
+Patch124: disable-core-parking.patch
+Patch125: remove-info-leak.patch
+Patch126: strip_efi.patch
+Patch127: 0001-x86-mm-partially-revert-37201c62-make-logdirty-and-i.patch
+Patch128: hitachi-driver-domain-ssid.patch
+Patch129: xen-define-offsets-for-kdump.patch
+Patch130: xen-scheduler-auto-privdom-weight.patch
+Patch131: xen-hvm-disable-tsc-ramping.patch
+Patch132: xen-default-cpufreq-governor-to-performance-on-intel.patch
+Patch133: i8259-timers-pick-online-vcpu.patch
+Patch134: revert-ca2eee92df44.patch
+Patch135: libxc-cpuid-cores_per_socket.patch
+Patch136: libxc-cpu-clear-deps.patch
+Patch137: libxc-cpu-policies.patch
+Patch138: max-featureset-compat.patch
+Patch139: pygrub-add-disk-as-extra-group.patch
+Patch140: pygrub-add-default-and-extra-args.patch
+Patch141: pygrub-always-boot-default.patch
+Patch142: pygrub-friendly-no-fs.patch
+Patch143: pygrub-default-xenmobile-kernel.patch
+Patch144: pygrub-blacklist-support.patch
+Patch145: oem-bios-xensource.patch
+Patch146: misc-log-guest-consoles.patch
+Patch147: track-nonaffine-time.patch
+Patch148: mixed-domain-runstates.patch
+Patch149: xenguest.patch
+Patch150: xen-vmdebug.patch
+Patch151: 0005-xen-page_alloc-Implement-per-NUMA-node-outstandin.patch
+Patch152: tools-xc_domain_claim_pages_node.patch
+Patch153: add-domain_adjust_tot_pages-param.patch
+Patch154: add-domain-node_tot_pages.patch
+Patch155: tools-xc_domain_numa_get_node_pages.patch
+Patch156: add-avail_node_heap_pages-param.patch
+Patch157: ocaml-numa_get_distances.patch
+Patch158: tools-xc_numa_meminfo.patch
+Patch159: 0001-x86-hvmloader-account-for-external-components-consum.patch
+Patch160: oxenstore-censor-sensitive-data.patch
+Patch161: oxenstore-large-packets.patch
+Patch162: nvidia-vga.patch
+Patch163: hvmloader-disable-pci-option-rom-loading.patch
+Patch164: xen-force-software-vmcs-shadow.patch
+Patch165: 0001-x86-vvmx-add-initial-PV-EPT-support-in-L0.patch
+Patch166: use-msr-ll-instead-of-vmcs-efer.patch
+Patch167: revert-4a7e71aa0851-partial.patch
+Patch168: add-pv-iommu-headers.patch
+Patch169: add-pv-iommu-local-domain-ops.patch
+Patch170: add-pv-iommu-foreign-support.patch
+Patch171: upstream-pv-iommu-tools.patch
+Patch172: Add-PV-IOMMU-elf-note.patch
+Patch173: xen-spec-ctrl-utility.patch
+Patch174: vtpm-ppi-acpi-dsm.patch
+Patch175: add-sbat-section.patch
+Patch176: align_all_sections_to_4kb.patch
+Patch177: split-init-section.patch
+Patch178: move-trampoline-to-data-section.patch
+Patch179: check-pe.patch
+Patch180: add-lockdown-mode.patch
+Patch181: disallow-most-command-line-options.patch
+Patch182: x86-kexec-add-digest-checks.patch
+Patch183: x86-kexec-rename-setup_header-to-bzimage_header.patch
+Patch184: x86-kexec-add-new-struct-kimage_segment.patch
+Patch185: x86-kexec-Support-non-page-aligned-kexec-segments.patch
+Patch186: x86-kexec-Implement-new-EFI-load-type.patch
+Patch187: x86-kexec-Pass-boot-params-directly-to-new-kernel.patch
+Patch188: x86-kexec-Zero-GPRs-before-entering-new-kernel.patch
+Patch189: kexec-block-other-load-types.patch
+Patch190: livepatch-embed-public-key.patch
+Patch191: livepatch-check-payload-signatures.patch
+Patch192: domctl-to-allow-pci-config-access.patch
+Patch193: prevent-device-assign-to-dom0.patch
+Patch194: pci-cache-bars.patch
+Patch195: restrict-arbitrary-ioport-mapping.patch
+Patch196: restrict-arbitrary-iomem-mapping.patch
+Patch197: elf-note-filtering.patch
+Patch198: skip-flask-call.patch
+Patch199: public-abi.patch
 
 ExclusiveArch: x86_64
 
@@ -199,7 +253,7 @@ BuildRequires: python3-rpm-macros
         }
     else
         deps = {
-            'binutils',
+            'binutils >= 2.46',
             'gcc'
         }
     end
@@ -1067,6 +1121,39 @@ fi
 %{?_cov_results_package}
 
 %changelog
+* Thu Nov 26 2026 Andrew Cooper <andrew.cooper3@citrix.com> - 4.21.2-11
+- Fixes for:
+  - XSA-535 CVE-2026-119781 CVE-2026-119782 CVE-2026-119783
+  - CVE-2026-137709
+
+* Tue Nov 17 2026 Andrew Cooper <andrew.cooper3@citrix.com> - 4.21.2-10
+- Correction to XSA-524 fix
+
+* Wed Nov 11 2026 Lin Liu <Lin.Liu01@cloud.com> - 4.21.2-9
+- Fix a credit1 scheduler accounting leak when pausing or shutting down VMs
+
+* Thu Nov 05 2026 Andrew Cooper <andrew.cooper3@citrix.com> - 4.21.2-8
+- Correction to XSA-525 fix
+
+* Thu Nov 05 2026 Andrew Cooper <andrew.cooper3@citrix.com> - 4.21.2-7
+- Fixes for:
+  - XSA-524 CVE-2024-21963
+  - XSA-525 CVE-2024-36350 CVE-2024-36357 CVE-2026-0004
+
+* Wed Oct 21 2026 Andrew Cooper <andrew.cooper3@citrix.com> - 4.21.2-6
+- Fixes for XSA-523 CVE-2026-102703 CVE-2026-102704
+
+* Wed Sep 30 2026 Andrew Cooper <andrew.cooper3@citrix.com> - 4.21.2-5
+- Fixes for:
+  - XSA-515 CVE-2026-79608
+  - XSA-516 CVE-2026-79609
+  - XSA-517 CVE-2026-79610
+  - XSA-518 CVE-2026-79611
+- Add support for Viridian Synthetic Timer Direct mode
+
+* Thu Sep 10 2026 Andrew Cooper <andrew.cooper3@citrix.com> - 4.21.2-4
+- Fix microcode hang on Granite Rapids systems by blocking unsafe blobs
+
 * Thu Aug 27 2026 Andrew Cooper <andrew.cooper3@citrix.com> - 4.21.2-3
 - Fixes for:
   - XSA-509 CVE-2026-62437

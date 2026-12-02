@@ -1,7 +1,7 @@
-From: Roger Pau Monne <roger@xenproject.org>
-Date: Mon, 26 Oct 2026 18:11:43 +0100
-Subject: [PATCH 1/3] xen/mm: reorder page vs gfn release order in
- guest_remove_page()
+From ffab57e0ea1af6677527d6e7463f376da9499fab Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>
+Date: Thu, 26 Nov 2026 18:01:22 +0100
+Subject: xen/mm: reorder page vs gfn release order in guest_remove_page()
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -25,15 +25,14 @@ Fixes: 09fc40ed3054 ("x86/ept: defer the invalidation until the p2m lock is rele
 Fixes: e1604ea82700 ("x86/hap: Defer NPT P2M TLB flushes")
 Signed-off-by: Roger Pau Monné <roger@xenproject.org>
 Reviewed-by: Jan Beulich <jbeulich@suse.com>
----
- xen/common/memory.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+master commit: 6019959aecb1a78227c8773d7b0dccdc74a9f28b
+master date: 2026-11-26 17:26:00 +0100
 
 diff --git a/xen/common/memory.c b/xen/common/memory.c
-index 640f3a70ab54..d9efa9562dfe 100644
+index e5983997f0ea..2768929ce34e 100644
 --- a/xen/common/memory.c
 +++ b/xen/common/memory.c
-@@ -293,7 +293,7 @@ out:
+@@ -292,7 +292,7 @@ out:
  
  int guest_remove_page(struct domain *d, unsigned long gmfn)
  {
@@ -42,7 +41,7 @@ index 640f3a70ab54..d9efa9562dfe 100644
  #ifdef CONFIG_X86
      p2m_type_t p2mt;
  #endif
-@@ -414,13 +414,19 @@ int guest_remove_page(struct domain *d, unsigned long gmfn)
+@@ -413,13 +413,19 @@ int guest_remove_page(struct domain *d, unsigned long gmfn)
      if ( !rc && !is_domain_direct_mapped(d) )
          put_page_alloc_ref(page);
  
@@ -64,6 +63,3 @@ index 640f3a70ab54..d9efa9562dfe 100644
      /*
       * Filter out -ENOENT return values that aren't a result of an empty p2m
       * entry.
--- 
-2.55.0
-

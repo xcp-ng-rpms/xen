@@ -32,7 +32,7 @@
 Summary: Xen is a virtual machine monitor
 Name:    xen
 Version: 4.21.2
-Release: %{?xsrel}.4%{?dist}
+Release: %{?xsrel}.4.1%{?dist}
 License: GPLv2 and LGPLv2 and MIT and Public Domain
 URL:     https://www.xenproject.org
 Source0: xen-4.21.2.tar.gz
@@ -194,6 +194,8 @@ Patch145: public-abi.patch
 Patch1000: xcpng-no-default-lockdown.patch
 # Fix xenguest EMP path (xg_emu.c) to accept mem_pnode from emu-manager
 Patch1001: xenguest-xg_emu-mem_pnode.patch
+# DEBUG XCPNG-4183: print the SecureBoot EFI variable read at boot
+Patch1005: xcpng-debug-efi-secure-boot-mode.patch
 %endif
 
 # Viridian for >64 vCPUs
@@ -1138,6 +1140,9 @@ fi
 %{?_cov_results_package}
 
 %changelog
+* Thu Dec 03 2026 Corentin Oparowski <corentin.oparowski@vates.tech> - 4.21.2-3.4.1
+- DEBUG XCPNG-4183: print the SecureBoot EFI variable read at boot
+
 * Thu Oct 08 2026 Julian Vetter <julian.vetter@vates.tech> - 4.21.2-3.4
 - Exclude pv_iommu from non-x86 builds
 

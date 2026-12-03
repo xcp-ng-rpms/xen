@@ -204,6 +204,15 @@ Patch1003: 0002-xenguest-Support-Viridian-flags-for-64-vCPUs.patch
 Patch1004: xsa542-4.22.patch
 Patch1005: xsa543.patch
 
+# LZ4 migration compression testing
+Patch1006: 0001-tools-libs-guest-reject-non-zero-reserved-fields-in-.patch
+Patch1007: 0002-docs-specs-tools-define-the-PAGE_DATA-flags-field.patch
+Patch1008: 0003-tools-libs-guest-decompress-LZ4-PAGE_DATA-records-on.patch
+Patch1009: 0004-tools-libs-guest-compress-PAGE_DATA-records-with-LZ4.patch
+Patch1010: 0005-tools-libs-guest-stop-compressing-PAGE_DATA-when-it-.patch
+Patch1011: 0006-tools-libs-guest-add-XCFLAGS_COMPRESS_LZ4-to-request.patch
+Patch1012: 0001-Enforce-migration-LZ4-compression.patch
+
 # ARM patches
 Patch2000: common-exclude-pv_iommu-from-non-x86-builds.patch
 
@@ -1142,6 +1151,10 @@ fi
 %{?_cov_results_package}
 
 %changelog
+* Mon Dec 14 2026 Lucas Pottier <lucas.pottier@vates.tech> - 4.21.2-3.5.0.lz4.1
+- Backport libxenguest LZ4 compression v2 patches 1-6
+- Backport additional patch to enforce LZ4 compression in libxenguest
+
 * Fri Dec 04 2026 Baptiste Le Duc <baptiste.le-duc@vates.tech> - 4.21.2-3.5
 - Fixes for:
   - XSA-542 CVE-2026-142563: VCVTPS2PH used by a guest to crash Xen

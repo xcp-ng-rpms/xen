@@ -1,0 +1,39 @@
+From 4e60d3eed7558558b020fa6825fe1a057871691d Mon Sep 17 00:00:00 2001
+From: Lucas Pottier <lucas.pottier@vates.tech>
+Date: Wed, 2 Dec 2026 10:33:25 +0100
+Subject: [PATCH] Enforce migration LZ4 compression
+
+Force the XCFLAGS_COMPRESS_LZ4 flag on in xenguest to set the domain
+save compression to LZ4. This is a quick way to compare performance with
+the latest Xen release in XCP-ng/XenServer, by bypassing XAPI
+modifications to introduce a LZ4 compression option.
+Migration now always fails when the source or destination domain are not
+built with liblz4.
+
+Signed-off-by: Lucas Pottier <lucas.pottier@vates.tech>
+
+diff --git a/tools/libs/guest/xg_sr_save.c b/tools/libs/guest/xg_sr_save.c
+index 60bafb1dc7..a44733a489 100644
+--- a/tools/libs/guest/xg_sr_save.c
++++ b/tools/libs/guest/xg_sr_save.c
+@@ -1169,6 +1169,7 @@ int xc_domain_save(xc_interface *xch, int io_fd, uint32_t dom,
+     {
+ #if defined(XG_SR_LZ4)
+         ctx.save.compression = XC_SR_COMPRESS_LZ4;
++        DPRINTF("save compression set to LZ4");
+ #else
+         ERROR("XCFLAGS_COMPRESS_LZ4 requested but libxenguest was built without a supported liblz4");
+         errno = EOPNOTSUPP;
+diff --git a/tools/xenguest/xg_emu.c b/tools/xenguest/xg_emu.c
+index f1cfd192ed..93eea724cc 100644
+--- a/tools/xenguest/xg_emu.c
++++ b/tools/xenguest/xg_emu.c
+@@ -140,7 +140,7 @@ static void do_migrate_live(emp_call_args *args)
+ 
+     emp_send_return(args->cli, NULL);
+ 
+-    emu_stub_xc_domain_save(stream_fd, &args->cli, XCFLAGS_LIVE);
++    emu_stub_xc_domain_save(stream_fd, &args->cli, XCFLAGS_LIVE | XCFLAGS_COMPRESS_LZ4);
+     xg_info("Finished, send complete");
+     if ( progress_cli.num >= 0 )
+         emp_send_event_migrate_completed(progress_cli, migration_success);

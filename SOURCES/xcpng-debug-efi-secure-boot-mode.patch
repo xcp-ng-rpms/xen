@@ -1,0 +1,44 @@
+From: Corentin Oparowski <corentin.oparowski@vates.tech>
+Subject: [DEBUG] efi: print the SecureBoot variable read at boot
+
+Debug aid for XCPNG-4183: on some firmware Xen considers Secure Boot
+enabled (hence enables lockdown) although it is disabled in the setup.
+init_secure_boot_mode() only treats SB as off if the variable is absent,
+or if GetVariable() succeeds with attr == BS|RT, size == 1, data == 0.
+Print what the firmware returned to find which condition fails.
+
+Not for merging.
+
+Signed-off-by: Corentin Oparowski <corentin.oparowski@vates.tech>
+diff --git a/xen/common/efi/boot.c b/xen/common/efi/boot.c
+index b3df99f..d49e493 100644
+--- a/xen/common/efi/boot.c
++++ b/xen/common/efi/boot.c
+@@ -970,6 +970,27 @@ static void __init init_secure_boot_mode(void)
+     else
+         /* Everything else play it safe and assume enabled. */
+         efi_secure_boot = true;
++
++    /* DEBUG: dump what the firmware returned for SecureBoot. */
++    {
++        CHAR16 buf[96], *p = buf;
++        const CHAR16 *t;
++
++#define DBG_STR(s) for ( t = (s); *t; ) *p++ = *t++
++#define DBG_HEX(v, n) do { int i_;                                       \
++            for ( i_ = 4 * ((n) - 1); i_ >= 0; i_ -= 4 )                 \
++                *p++ = L"0123456789abcdef"[((uint64_t)(v) >> i_) & 0xf]; \
++        } while ( 0 )
++        DBG_STR(L"SecureBoot: status=0x"); DBG_HEX(status, 16);
++        DBG_STR(L" attr=0x");              DBG_HEX(attr, 8);
++        DBG_STR(L" size=0x");              DBG_HEX(size, 4);
++        DBG_STR(L" data=0x");              DBG_HEX(data, 2);
++        DBG_STR(efi_secure_boot ? L" => enabled\r\n" : L" => disabled\r\n");
++        *p = 0;
++#undef DBG_HEX
++#undef DBG_STR
++        PrintStr(buf);
++    }
+ }
+ 
+ static void __init efi_init(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE *SystemTable)

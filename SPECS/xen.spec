@@ -32,7 +32,7 @@
 Summary: Xen is a virtual machine monitor
 Name:    xen
 Version: 4.21.2
-Release: %{?xsrel}.4%{?dist}
+Release: %{?xsrel}.5%{?dist}
 License: GPLv2 and LGPLv2 and MIT and Public Domain
 URL:     https://www.xenproject.org
 Source0: xen-4.21.2.tar.gz
@@ -199,6 +199,10 @@ Patch1001: xenguest-xg_emu-mem_pnode.patch
 # Viridian for >64 vCPUs
 Patch1002: 0001-xenguest-Apply-hcall_ipi-setting-from-xenstore.patch
 Patch1003: 0002-xenguest-Support-Viridian-flags-for-64-vCPUs.patch
+
+# XSA-542, XSA-543
+Patch1004: xsa542-4.22.patch
+Patch1005: xsa543.patch
 
 # ARM patches
 Patch2000: common-exclude-pv_iommu-from-non-x86-builds.patch
@@ -1138,6 +1142,11 @@ fi
 %{?_cov_results_package}
 
 %changelog
+* Fri Dec 04 2026 Baptiste Le Duc <baptiste.le-duc@vates.tech> - 4.21.2-3.5
+- Fixes for:
+  - XSA-542 CVE-2026-142563: VCVTPS2PH used by a guest to crash Xen
+  - XSA-543 CVE-2026-142564: insufficient grant unmapping checks for HVM domains
+
 * Thu Oct 08 2026 Julian Vetter <julian.vetter@vates.tech> - 4.21.2-3.4
 - Exclude pv_iommu from non-x86 builds
 

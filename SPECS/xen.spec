@@ -33,7 +33,7 @@
 Summary: Xen is a virtual machine monitor
 Name:    xen
 Version: 4.17.7
-Release: %{?xsrel}.3%{?dist}
+Release: %{?xsrel}.4%{?dist}
 License: GPLv2 and LGPLv2 and MIT and Public Domain
 URL:     https://www.xenproject.org
 Source0: xen-4.17.7.tar.gz
@@ -393,6 +393,9 @@ Patch1042: 0001-xenguest-Map-the-Generation-ID-fully-if-it-crosses-a.patch
 
 # XSA 540
 Patch1043: xsa540-4.21.patch
+
+# XSA 548
+Patch1044: xsa548.patch
 
 ExclusiveArch: x86_64
 
@@ -1248,6 +1251,10 @@ fi
 %{?_cov_results_package}
 
 %changelog
+* Thu Dec 10 2026 Yann Sionneau <yann.sionneau@vates.tech> - 4.17.7-8.4
+- Fix for XSA-548 CVE-2026-142565
+  - shared info page reference underflow on soft reset
+
 * Mon Dec 07 2026 Yann Sionneau <yann.sionneau@vates.tech> - 4.17.7-8.3
 - Fix for XSA-540 CVE-2026-142560
 - Fix for XSA-539 CVE-2026-119788

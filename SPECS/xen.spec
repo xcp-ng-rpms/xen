@@ -33,7 +33,7 @@
 Summary: Xen is a virtual machine monitor
 Name:    xen
 Version: 4.17.7
-Release: %{?xsrel}.2%{?dist}
+Release: %{?xsrel}.5%{?dist}
 License: GPLv2 and LGPLv2 and MIT and Public Domain
 URL:     https://www.xenproject.org
 Source0: xen-4.17.7.tar.gz
@@ -377,6 +377,34 @@ Patch1035: 0001-tools-libxenstat-don-t-lose-all-VIFs-when-dom0-has-n.patch
 # XSA-542, XSA-543
 Patch1036: xsa542-4.17.patch
 Patch1037: xsa543.patch
+
+# XSA 534
+Patch1038: xsa534-4.20.patch
+
+# XSA 537
+Patch1039: xsa537-4.19.patch
+
+# XSA 538
+Patch1040: xsa538.patch
+
+# XSA 539
+Patch1041: xsa539.patch
+Patch1042: 0001-xenguest-Map-the-Generation-ID-fully-if-it-crosses-a.patch
+
+# XSA 540
+Patch1043: xsa540-4.21.patch
+
+# XSA 548
+Patch1044: xsa548.patch
+
+# XSA-549
+Patch1045: xsa549.patch
+
+# XSA-550
+Patch1046: xsa550.patch
+
+# XSA-551
+Patch1047: xsa551-4.17.patch
 
 ExclusiveArch: x86_64
 
@@ -1232,6 +1260,23 @@ fi
 %{?_cov_results_package}
 
 %changelog
+* Sat Dec 12 2026 David Morel <david.morel@vates.tech> - 4.17.7-8.5
+- Fix for XSA-549 CVE-2026-142566
+- Fix for XSA-550 CVE-2026-142567
+- Fix for XSA-551 CVE-2026-142568
+
+* Thu Dec 10 2026 Yann Sionneau <yann.sionneau@vates.tech> - 4.17.7-8.4
+- Fix for XSA-548 CVE-2026-142565
+  - shared info page reference underflow on soft reset
+
+* Mon Dec 07 2026 Yann Sionneau <yann.sionneau@vates.tech> - 4.17.7-8.3
+- Fix for XSA-540 CVE-2026-142560
+- Fix for XSA-539 CVE-2026-119788
+- Also fix XSA-539 like issue in xenguest
+- Fix for XSA-538 CVE-2026-119787
+- Fix for XSA-537 CVE-2026-119786
+- Fix for XSA-534 CVE-2026-142561
+
 * Fri Dec 04 2026 Baptiste Le Duc <baptiste.le-duc@vates.tech> - 4.17.7-8.2
 - Fixes for:
   - XSA-542 CVE-2026-142563: VCVTPS2PH used by a guest to crash Xen

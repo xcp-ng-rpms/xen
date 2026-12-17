@@ -1,7 +1,8 @@
+From ca60678241a0f78c4227e6c5d6971e721111a515 Mon Sep 17 00:00:00 2001
 From: Roger Pau Monne <roger@xenproject.org>
 Date: Wed, 2 Dec 2026 17:27:18 +0100
-Subject: [PATCH] xen/gnttab: do not free v2 status frames for the lifetime of
- the domain
+Subject: xen/gnttab: do not free v2 status frames for the lifetime of the
+ domain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -55,23 +56,18 @@ As a result of keeping the frames:
  - gnttab_map_frame_begin() no longer needs to take a page reference, which
    only existed to prevent the frame from being freed.
 
-Tis is XSA-540 / CVE-2026-142560
+This is XSA-540 / CVE-2026-142560.
 
 Fixes: 38bfcc165dda ("gnttab: don't blindly free status pages upon version change")
 Signed-off-by: Roger Pau Monné <roger@xenproject.org>
 Acked-by: Andrew Cooper <andrew.cooper3@citrix.com>
----
- xen/arch/arm/mm.c             |  7 ++--
- xen/arch/x86/mm/p2m.c         |  7 ++--
- xen/common/grant_table.c      | 63 +++++++++--------------------------
- xen/include/xen/grant_table.h |  6 ++--
- 4 files changed, 24 insertions(+), 59 deletions(-)
+(cherry picked from commit d2cb35d1b1cce215a6ddb2a5c8bad81471d33a7b)
 
 diff --git a/xen/arch/arm/mm.c b/xen/arch/arm/mm.c
-index a60a9e6f4a..63c3bbdee9 100644
+index 93313d55a8..e0e5e18bc1 100644
 --- a/xen/arch/arm/mm.c
 +++ b/xen/arch/arm/mm.c
-@@ -236,8 +236,9 @@ int xenmem_add_to_physmap_one(
+@@ -1435,8 +1435,9 @@ int xenmem_add_to_physmap_one(
  
      /*
       * For XENMAPSPACE_gmfn_foreign if we failed to add the mapping, we need
@@ -83,7 +79,7 @@ index a60a9e6f4a..63c3bbdee9 100644
       */
      switch ( space )
      {
-@@ -247,7 +248,7 @@ int xenmem_add_to_physmap_one(
+@@ -1446,7 +1447,7 @@ int xenmem_add_to_physmap_one(
          break;
  
      case XENMAPSPACE_grant_table:
@@ -93,10 +89,10 @@ index a60a9e6f4a..63c3bbdee9 100644
  
      case XENMAPSPACE_gmfn_foreign:
 diff --git a/xen/arch/x86/mm/p2m.c b/xen/arch/x86/mm/p2m.c
-index 35c22c2474..70fe5d2b1e 100644
+index 43ca335a41..b9a9bee365 100644
 --- a/xen/arch/x86/mm/p2m.c
 +++ b/xen/arch/x86/mm/p2m.c
-@@ -2153,11 +2153,8 @@ int xenmem_add_to_physmap_one(
+@@ -2580,11 +2580,8 @@ int xenmem_add_to_physmap_one(
          break;
  
      case XENMAPSPACE_grant_table:
@@ -111,10 +107,10 @@ index 35c22c2474..70fe5d2b1e 100644
      }
  
 diff --git a/xen/common/grant_table.c b/xen/common/grant_table.c
-index fbb5b0717a..0bcf7e56ab 100644
+index c190fb7f4c..f8f3885781 100644
 --- a/xen/common/grant_table.c
 +++ b/xen/common/grant_table.c
-@@ -1359,8 +1359,7 @@ map_grant_ref(
+@@ -1334,8 +1334,7 @@ map_grant_ref(
  
      /*
       * After a v1 -> v2 change behind our backs "ref" may now be out of
@@ -124,7 +120,7 @@ index fbb5b0717a..0bcf7e56ab 100644
       */
      if ( evaluate_nospec(rgt->gt_version == 1
                           ? status != &shah->flags
-@@ -1890,40 +1889,10 @@ gnttab_unpopulate_status_frames(struct domain *d, struct grant_table *gt)
+@@ -1861,40 +1860,10 @@ gnttab_unpopulate_status_frames(struct domain *d, struct grant_table *gt)
                  return rc;
              }
          }
@@ -166,7 +162,7 @@ index fbb5b0717a..0bcf7e56ab 100644
      return 0;
  }
  
-@@ -3353,6 +3322,8 @@ gnttab_set_version(XEN_GUEST_HANDLE_PARAM(gnttab_set_version_t) uop)
+@@ -3293,6 +3262,8 @@ gnttab_set_version(XEN_GUEST_HANDLE_PARAM(gnttab_set_version_t) uop)
      /* Make sure there's no crud left over from the old version. */
      for ( i = 0; i < nr_grant_frames(gt); i++ )
          clear_page(gt->shared_raw[i]);
@@ -175,14 +171,14 @@ index fbb5b0717a..0bcf7e56ab 100644
  
      /* Restore the first 8 entries (toolstack reserved grants). */
      if ( gt->gt_version )
-@@ -3435,6 +3406,15 @@ gnttab_get_status_frames(XEN_GUEST_HANDLE_PARAM(gnttab_get_status_frames_t) uop,
+@@ -3375,6 +3346,15 @@ gnttab_get_status_frames(XEN_GUEST_HANDLE_PARAM(gnttab_get_status_frames_t) uop,
  
      grant_read_lock(gt);
  
 +    if ( unlikely(gt->gt_version != 2) )
 +    {
 +        gdprintk(XENLOG_INFO,
-+                 "Grant table v%u in-use by %pd has no status frames\n",
++                 "Grant table v%u in use by %pd has no status frames\n",
 +                 gt->gt_version, d);
 +        op.status = GNTST_general_error;
 +        goto unlock;
@@ -191,7 +187,7 @@ index fbb5b0717a..0bcf7e56ab 100644
      if ( unlikely(op.nr_frames > nr_status_frames(gt)) )
      {
          gdprintk(XENLOG_INFO, "Requested addresses of d%d for %u grant "
-@@ -4372,18 +4352,7 @@ int gnttab_map_frame_begin(
+@@ -4298,18 +4278,7 @@ int gnttab_map_frame_begin(
          rc = gnttab_get_shared_frame_mfn(d, idx, mfn);
  
      if ( !rc )
@@ -211,7 +207,7 @@ index fbb5b0717a..0bcf7e56ab 100644
  
      if ( rc )
          grant_write_unlock(d->grant_table);
-@@ -4391,10 +4360,8 @@ int gnttab_map_frame_begin(
+@@ -4317,10 +4286,8 @@ int gnttab_map_frame_begin(
      return rc;
  }
  
@@ -224,10 +220,10 @@ index fbb5b0717a..0bcf7e56ab 100644
  }
  
 diff --git a/xen/include/xen/grant_table.h b/xen/include/xen/grant_table.h
-index afdba2045c..334db2fde7 100644
+index ff19b3a53c..bc0f5b7e24 100644
 --- a/xen/include/xen/grant_table.h
 +++ b/xen/include/xen/grant_table.h
-@@ -62,11 +62,11 @@ int mem_sharing_gref_to_gfn(struct grant_table *gt, grant_ref_t ref,
+@@ -55,11 +55,11 @@ int mem_sharing_gref_to_gfn(struct grant_table *gt, grant_ref_t ref,
  
  /*
   * These need to be used as a pair, as the first (in the success case) returns
@@ -241,7 +237,7 @@ index afdba2045c..334db2fde7 100644
  
  unsigned int gnttab_resource_max_frames(const struct domain *d, unsigned int id);
  
-@@ -111,7 +111,7 @@ static inline int gnttab_map_frame_begin(struct domain *d, unsigned long idx,
+@@ -104,7 +104,7 @@ static inline int gnttab_map_frame_begin(struct domain *d, unsigned long idx,
      return -EINVAL;
  }
  
@@ -250,6 +246,3 @@ index afdba2045c..334db2fde7 100644
  
  static inline unsigned int gnttab_resource_max_frames(
      const struct domain *d, unsigned int id)
--- 
-2.47.3
-

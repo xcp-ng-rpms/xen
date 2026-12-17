@@ -1,6 +1,7 @@
-From: Roger Pau Monne <roger@xenproject.org>
+From 2f3bba0c0021a90717ef2a54e6b7aef82e5fedb8 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>
 Date: Fri, 4 Dec 2026 15:24:02 +0100
-Subject: [PATCH] x86/hvm: fix possible shared_info page reference imbalance on
+Subject: x86/hvm: fix possible shared_info page reference imbalance on
  soft-reset
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,15 +23,13 @@ Fixes: 3235cbfe8030 ("arch-specific hooks for domain_soft_reset()")
 OSS-Scanner-ID: ANT-2026-NJFT1WFG
 Signed-off-by: Roger Pau Monné <roger@xenproject.org>
 Reviewed-by: Jan Beulich <jbeulich@suse.com>
----
- xen/arch/x86/domain.c | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+(cherry picked from commit 13bb384d4a1ebd8cc5463f3ef0aec3ff384d0e1f)
 
 diff --git a/xen/arch/x86/domain.c b/xen/arch/x86/domain.c
-index 97629f734089..f72e435d535c 100644
+index 884ebe2eb5..9e7810de4e 100644
 --- a/xen/arch/x86/domain.c
 +++ b/xen/arch/x86/domain.c
-@@ -1047,11 +1047,15 @@ int arch_domain_soft_reset(struct domain *d)
+@@ -953,11 +953,15 @@ int arch_domain_soft_reset(struct domain *d)
  
      /*
       * The shared_info page needs to be replaced with a new page, otherwise we
@@ -48,7 +47,7 @@ index 97629f734089..f72e435d535c 100644
  
      mfn = page_to_mfn(page);
      gfn = mfn_to_gfn(d, mfn);
-@@ -1061,7 +1065,7 @@ int arch_domain_soft_reset(struct domain *d)
+@@ -967,7 +971,7 @@ int arch_domain_soft_reset(struct domain *d)
       * to the domain's address space and there is nothing to replace.
       */
      if ( gfn_eq(gfn, INVALID_GFN) )
@@ -57,7 +56,7 @@ index 97629f734089..f72e435d535c 100644
  
      if ( !mfn_eq(get_gfn_query(d, gfn_x(gfn), &p2mt), mfn) )
      {
-@@ -1111,8 +1115,6 @@ int arch_domain_soft_reset(struct domain *d)
+@@ -1014,8 +1018,6 @@ int arch_domain_soft_reset(struct domain *d)
  
   exit_put_gfn:
      put_gfn(d, gfn_x(gfn));
@@ -66,6 +65,3 @@ index 97629f734089..f72e435d535c 100644
  
      return ret;
  }
--- 
-2.55.0
-

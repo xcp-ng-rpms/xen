@@ -1,3 +1,4 @@
+From 3cb17c340e22a74ac7a58ea1c9cae8bb2d591d24 Mon Sep 17 00:00:00 2001
 From: Roger Pau Monne <roger@xenproject.org>
 Date: Tue, 10 Nov 2026 15:32:38 +0100
 Subject: xen/iommu: force full IOMMU TLB flush in xenmem_add_to_physmap()
@@ -33,12 +34,13 @@ Fixes: 00c400edd7f5 ("VT-d: free all-empty page tables")
 Fixes: 3eb5c23542fa ("VT-d: replace all-contiguous page tables by superpage mappings")
 Signed-off-by: Roger Pau Monné <roger@xenproject.org>
 Reviewed-by: Jan Beulich <jbeulich@suse.com>
+(cherry picked from commit 1de334a3ef7a5a9f79e3fa111bf6668645e2abad)
 
 diff --git a/xen/common/memory.c b/xen/common/memory.c
-index ca6f1e77d9..c7247c50ba 100644
+index 2768929ce3..1592facffc 100644
 --- a/xen/common/memory.c
 +++ b/xen/common/memory.c
-@@ -909,24 +909,19 @@ int xenmem_add_to_physmap(struct domain *d, struct xen_add_to_physmap *xatp,
+@@ -908,24 +908,19 @@ int xenmem_add_to_physmap(struct domain *d, struct xen_add_to_physmap *xatp,
  
          this_cpu(iommu_dont_flush_iotlb) = 0;
  

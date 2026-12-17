@@ -1,3 +1,4 @@
+From fa470669f5ff65bc0df3f53ebd37aa11f725eaab Mon Sep 17 00:00:00 2001
 From: Andrew Cooper <andrew.cooper3@citrix.com>
 Date: Fri, 27 Nov 2026 10:02:53 +0000
 Subject: tools/libxl: Map the Generation ID fully if it crosses a page
@@ -16,9 +17,10 @@ Reported-by: 0 <1350430676@qq.com>
 Signed-off-by: Andrew Cooper <andrew.cooper3@citrix.com>
 Reviewed-by: Juergen Gross <jgross@suse.com>
 Reviewed-by: Jan Beulich <jbeulich@suse.com>
+(cherry picked from commit 1c8c7a3039b2421e7d9fac755786ce9eb1b7dda7)
 
 diff --git a/tools/libs/light/libxl_genid.c b/tools/libs/light/libxl_genid.c
-index 7f52356c6052..4cf2428074dc 100644
+index 7f52356c60..4cf2428074 100644
 --- a/tools/libs/light/libxl_genid.c
 +++ b/tools/libs/light/libxl_genid.c
 @@ -88,17 +88,23 @@ int libxl__ms_vm_genid_set(libxl__gc *gc, uint32_t domid,

@@ -1,4 +1,4 @@
-From 76e331775292c086757baccd02b1ddb8ddd6e53a Mon Sep 17 00:00:00 2001
+From b2182e4a759b28ea773d289b8669ea14e346aec9 Mon Sep 17 00:00:00 2001
 From: Jan Beulich <jbeulich@suse.com>
 Date: Fri, 11 Dec 2026 20:06:46 +0000
 Subject: x86/HVM: don't accept MMIO accesses which fail the last-byte check
@@ -22,12 +22,13 @@ Reported-by: Roger Pau Monné <roger.pau@amd.com>
 OSS-Scanner-ID: ANT-2026-S53ISE8K
 Signed-off-by: Jan Beulich <jbeulich@suse.com>
 Reviewed-by: Roger Pau Monné <roger.pau@amd.com>
+(cherry picked from commit 0822fd6794ae258ba4c9c716ad572ce03b6febbc)
 
 diff --git a/xen/arch/x86/hvm/intercept.c b/xen/arch/x86/hvm/intercept.c
-index da22c386763e..466a29832f9c 100644
+index ffa31b7467..d83432f366 100644
 --- a/xen/arch/x86/hvm/intercept.c
 +++ b/xen/arch/x86/hvm/intercept.c
-@@ -28,15 +28,15 @@ static bool cf_check hvm_mmio_accept(
+@@ -40,15 +40,15 @@ static bool cf_check hvm_mmio_accept(
      BUG_ON(handler->type != IOREQ_TYPE_COPY);
  
      if ( !handler->mmio.ops->check(current, first) )

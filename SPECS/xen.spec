@@ -32,7 +32,7 @@
 Summary: Xen is a virtual machine monitor
 Name:    xen
 Version: 4.21.2
-Release: %{?xsrel}.5%{?dist}
+Release: %{?xsrel}.6%{?dist}
 License: GPLv2 and LGPLv2 and MIT and Public Domain
 URL:     https://www.xenproject.org
 Source0: xen-4.21.2.tar.gz
@@ -194,6 +194,8 @@ Patch145: public-abi.patch
 Patch1000: xcpng-no-default-lockdown.patch
 # Fix xenguest EMP path (xg_emu.c) to accept mem_pnode from emu-manager
 Patch1001: xenguest-xg_emu-mem_pnode.patch
+# XCPNG-4183: SecureBoot wrongly seen as enabled on some old firmware
+Patch1006: xcpng-efi-secure-boot-ignore-auth-write-attr.patch
 %endif
 
 # Viridian for >64 vCPUs
@@ -1142,6 +1144,10 @@ fi
 %{?_cov_results_package}
 
 %changelog
+* Wed Dec 16 2026 Corentin Oparowski <corentin.oparowski@vates.tech> - 4.21.2-3.6
+- Do not assume Secure Boot is enabled when the firmware sets the
+  authenticated-write attribute on the SecureBoot variable
+
 * Fri Dec 04 2026 Baptiste Le Duc <baptiste.le-duc@vates.tech> - 4.21.2-3.5
 - Fixes for:
   - XSA-542 CVE-2026-142563: VCVTPS2PH used by a guest to crash Xen

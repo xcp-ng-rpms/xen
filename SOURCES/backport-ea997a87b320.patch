@@ -1,4 +1,4 @@
-From 3ca8515cc157e812db94b46891dbe280cdb4d638 Mon Sep 17 00:00:00 2001
+From ea997a87b320bff11113abef26c7bb0d0c025a84 Mon Sep 17 00:00:00 2001
 From: Teddy Astie <teddy.astie@vates.tech>
 Date: Thu, 10 Dec 2026 17:03:50 +0100
 Subject: compat/memory: Skip copy-out for translated guests in
@@ -32,12 +32,13 @@ Fixes: d18627583df2 ("memory: don't hand MFN info to translated guests")
 Signed-off-by: Teddy Astie <teddy.astie@vates.tech>
 Signed-off-by: Jan Beulich <jbeulich@suse.com>
 Acked-by: Andrew Cooper <andrew.cooper3@citrix.com>
+(cherry picked from commit 5bbc5247c3fbef55e1e30b5446c4edfb4fb282d5)
 
 diff --git a/xen/common/compat/memory.c b/xen/common/compat/memory.c
-index 2ec3a3a1db2c..aff7934549e7 100644
+index 8ca63ceda6..ba53cc6c9c 100644
 --- a/xen/common/compat/memory.c
 +++ b/xen/common/compat/memory.c
-@@ -86,6 +86,8 @@ int compat_memory_op(unsigned int cmd, XEN_GUEST_HANDLE_PARAM(void) arg)
+@@ -85,6 +85,8 @@ int compat_memory_op(unsigned int cmd, XEN_GUEST_HANDLE_PARAM(void) compat)
              struct compat_mem_access_op mao;
              struct compat_mem_acquire_resource mar;
          } cmp;
@@ -46,7 +47,7 @@ index 2ec3a3a1db2c..aff7934549e7 100644
  
          set_xen_guest_handle(nat.hnd, COMPAT_ARG_XLAT_VIRT_BASE);
          split = 0;
-@@ -107,6 +109,12 @@ int compat_memory_op(unsigned int cmd, XEN_GUEST_HANDLE_PARAM(void) arg)
+@@ -106,6 +108,12 @@ int compat_memory_op(unsigned int cmd, XEN_GUEST_HANDLE_PARAM(void) compat)
                   !compat_handle_okay(cmp.rsrv.extent_start, cmp.rsrv.nr_extents) )
                  return start_extent;
  
@@ -59,7 +60,7 @@ index 2ec3a3a1db2c..aff7934549e7 100644
              end_extent = start_extent + (COMPAT_ARG_XLAT_SIZE - sizeof(*nat.rsrv)) /
                                          sizeof(*space);
              if ( end_extent > cmp.rsrv.nr_extents )
-@@ -116,7 +124,8 @@ int compat_memory_op(unsigned int cmd, XEN_GUEST_HANDLE_PARAM(void) arg)
+@@ -115,7 +123,8 @@ int compat_memory_op(unsigned int cmd, XEN_GUEST_HANDLE_PARAM(void) compat)
  #define XLAT_memory_reservation_HNDL_extent_start(_d_, _s_) \
              do \
              { \

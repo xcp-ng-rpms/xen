@@ -1,6 +1,6 @@
-%global package_speccommit aa871b658d02cee2cde268a8e231dec4d19e0489
+%global package_speccommit 55a94884eb4c02e202c948272be2457603709cd8
 %global usver 4.17.7
-%global xsver 8
+%global xsver 9
 %global xsrel %{xsver}%{?xscount}%{?xshash}
 # -*- rpm-spec -*-
 
@@ -9,7 +9,7 @@
 
 # Hypervisor release.  Should match the tag in the repository and would be in
 # the Release field if it weren't for the %%{xsrel} automagic.
-%global hv_rel 8
+%global hv_rel 9
 
 # Full hash from the HEAD commit of this repo during processing, usually
 # provided by the environment.  Default to ??? if not set.
@@ -33,7 +33,7 @@
 Summary: Xen is a virtual machine monitor
 Name:    xen
 Version: 4.17.7
-Release: %{?xsrel}.5%{?dist}
+Release: %{?xsrel}.1%{?dist}
 License: GPLv2 and LGPLv2 and MIT and Public Domain
 URL:     https://www.xenproject.org
 Source0: xen-4.17.7.tar.gz
@@ -65,281 +65,293 @@ Patch20: backport-558f6f70284f.patch
 Patch21: backport-ffab57e0ea1a.patch
 Patch22: backport-138bd35b4eee.patch
 Patch23: backport-bd17e8ed9700.patch
-Patch24: backport-ff95dae53e5e.patch
-Patch25: backport-10acd21795a9.patch
-Patch26: backport-60737ee9c590.patch
-Patch27: backport-4a259353238d.patch
-Patch28: backport-c4f9a3bad3f1.patch
-Patch29: backport-cd8fc0e9f313.patch
-Patch30: backport-c04b84ec74a4.patch
-Patch31: backport-80ff09ffe2fc.patch
-Patch32: backport-b5afdd2e1b73.patch
-Patch33: backport-59bbbb823d3d.patch
-Patch34: backport-e96f634b3dbb.patch
-Patch35: backport-1d60c20260c7.patch
-Patch36: backport-4e0b4ccfc504.patch
-Patch37: backport-e51d31f79edc.patch
-Patch38: backport-4a5577940240.patch
-Patch39: backport-b2ea81d2b935.patch
-Patch40: backport-07b167d17e84.patch
-Patch41: backport-4af349a4047d.patch
-Patch42: backport-7c7c436ccb9c.patch
-Patch43: backport-e522c98c30a9.patch
-Patch44: backport-5a8efb1bd092.patch
-Patch45: backport-eaa324bfebcf.patch
-Patch46: backport-f1e574fa6dea.patch
-Patch47: backport-161c37d020a7.patch
-Patch48: backport-b95a72bb5b2d.patch
-Patch49: backport-5828b94b252c.patch
-Patch50: backport-fb751d9a2431.patch
-Patch51: backport-cb860a95a970.patch
-Patch52: backport-3b5201e8cf87.patch
-Patch53: backport-31c655497461.patch
-Patch54: backport-694d79ed5aac.patch
-Patch55: backport-defaf651631a.patch
-Patch56: backport-43e863a02d81.patch
-Patch57: backport-c81b287e00b1.patch
-Patch58: backport-91d4159a34c4.patch
-Patch59: backport-fc3090a47b21.patch
-Patch60: backport-098e27578b0b.patch
-Patch61: backport-484e88e31d14.patch
-Patch62: backport-408a191b749b.patch
-Patch63: backport-82f7f7be462d.patch
-Patch64: backport-0742b0a081c2.patch
-Patch65: backport-47342d8f490c.patch
-Patch66: backport-8c01f267eff3.patch
-Patch67: backport-58feb9e0ac70.patch
-Patch68: backport-bc2cda8c5980.patch
-Patch69: backport-63d077ede470.patch
-Patch70: backport-88a9501a848a.patch
-Patch71: backport-141db3325bf2.patch
-Patch72: backport-b1fdd7d0e47e.patch
-Patch73: backport-f29c2fb064ef.patch
-Patch74: backport-e077d26621a3.patch
-Patch75: backport-2c5f888204d9.patch
-Patch76: backport-0902958b51a6.patch
-Patch77: backport-a5823065558b.patch
-Patch78: backport-9cf2b44c8eb5.patch
-Patch79: backport-c2b804190437.patch
-Patch80: backport-b9bf85b5fd91.patch
-Patch81: backport-20d34c1e8240.patch
-Patch82: backport-193126757d0f.patch
-Patch83: backport-1cbeb625a355.patch
-Patch84: backport-35fba21e512c.patch
-Patch85: backport-4fa1c2ba00b0.patch
-Patch86: backport-b623fde53740.patch
-Patch87: backport-f30071fbb099.patch
-Patch88: backport-28934a0748cd.patch
-Patch89: backport-b6aa39f210d4.patch
-Patch90: backport-916274cd6db8.patch
-Patch91: backport-7bc02d1f08c5.patch
-Patch92: backport-b44b7af7c8aa.patch
-Patch93: backport-e48a3107f6e8.patch
-Patch94: backport-60acdb3ab5fd.patch
-Patch95: backport-5c61467f1658.patch
-Patch96: backport-d3e954aab8fd.patch
-Patch97: backport-aff7317d9fcb.patch
-Patch98: backport-1f82dd558310.patch
-Patch99: backport-aa057dbd3f36.patch
-Patch100: backport-08f539a7fbb2.patch
-Patch101: backport-5c05c4a2b261.patch
-Patch102: backport-8eed56995dc6.patch
-Patch103: backport-8974056f1f7a.patch
-Patch104: backport-37b069fc3bb9.patch
-Patch105: backport-e5865e780463.patch
-Patch106: backport-1b7dfe88f5fb.patch
-Patch107: backport-64d32b75e6e3.patch
-Patch108: backport-94039d97e2e3.patch
-Patch109: backport-c27c8922f2c6.patch
-Patch110: backport-df2209f9b792.patch
-Patch111: backport-b3a9037550df.patch
-Patch112: backport-9de79317e844.patch
-Patch113: backport-98ae35cab0e4.patch
-Patch114: backport-72cad62abbaa.patch
-Patch115: backport-024e7131be5c.patch
-Patch116: backport-79fcc0e9d7df.patch
-Patch117: backport-0e1bd15a1d5d.patch
-Patch118: backport-4a7e71aa0851.patch
-Patch119: backport-c852ca5c05f3.patch
-Patch120: backport-66c8e9b76c61.patch
-Patch121: backport-03e484a4f6fb.patch
-Patch122: backport-6d5111b10e08.patch
-Patch123: backport-64b21662b1b1.patch
-Patch124: backport-9e30bd8f4a8c.patch
-Patch125: backport-754a29cacf8e.patch
-Patch126: backport-752ec9a9b195.patch
-Patch127: backport-9b7d79388943.patch
-Patch128: backport-b25b28ede1cb.patch
-Patch129: backport-cc47813c4a2c.patch
-Patch130: backport-5246924acf79.patch
-Patch131: backport-8d336fcb6ea6.patch
-Patch132: backport-3a28da8f4daf.patch
-Patch133: backport-a184ac74f5e0.patch
-Patch134: backport-dcbf8210f3f3.patch
-Patch135: backport-2f413e22fa5e.patch
-Patch136: backport-c01855bec572.patch
-Patch137: backport-5c56361c618e.patch
-Patch138: backport-28301682f492.patch
-Patch139: backport-555866cb5600.patch
-Patch140: backport-f29cc14de1d1.patch
-Patch141: backport-2636fcdc15c7.patch
-Patch142: backport-848b6bc8c9f3.patch
-Patch143: backport-3fc44151d83d.patch
-Patch144: backport-a2bbb140be9d.patch
-Patch145: backport-b953a99da98d.patch
-Patch146: backport-dd05d265b8ab.patch
-Patch147: backport-1191ce954f64.patch
-Patch148: backport-446a90345c89.patch
-Patch149: backport-db6daa9bf411.patch
-Patch150: backport-7ab695198123.patch
-Patch151: backport-819c3cb186a8.patch
-Patch152: backport-c11772277fe5.patch
-Patch153: backport-c989ff614f6b.patch
-Patch154: backport-8c12e47a5d3b.patch
-Patch155: backport-b28b590d4a23.patch
-Patch156: backport-9a474fcceccf.patch
-Patch157: backport-d444763f8ca5.patch
-Patch158: backport-5873740e41ac.patch
-Patch159: backport-50bbacacb814.patch
-Patch160: backport-3125ca0da2d8.patch
-Patch161: backport-2d779cabddfa.patch
-Patch162: backport-22650d605462.patch
-Patch163: backport-cca662dea760.patch
-Patch164: backport-060e9ab6e47b.patch
-Patch165: backport-b8ef1526e238.patch
-Patch166: backport-51b956f336fd.patch
-Patch167: backport-a689b121993a.patch
-Patch168: backport-433ed7d4f8ed.patch
-Patch169: backport-a514b5499239.patch
-Patch170: backport-edd31f0fe9d7.patch
-Patch171: backport-3c7186b2a82b.patch
-Patch172: backport-24d76e388bd7.patch
-Patch173: backport-5c5bb8dab7e8.patch
-Patch174: backport-1db7829e5657.patch
-Patch175: backport-b541c627b227.patch
-Patch176: backport-fd23bc59c2db.patch
-Patch177: backport-31d9c88a3857.patch
-Patch178: backport-bd0b3a876d80.patch
-Patch179: backport-cb50e4033717.patch
-Patch180: backport-353e5952943f.patch
-Patch181: backport-c5c45bcbd6a1.patch
-Patch182: backport-c292772b4945.patch
-Patch183: backport-382dd0d166cb.patch
-Patch184: backport-50baf2d9f7bb.patch
-Patch185: backport-b7838d12bd1a.patch
-Patch186: backport-3907ea4ba9c9.patch
-Patch187: backport-07e57af2b471.patch
-Patch188: backport-a405bf42edde.patch
-Patch189: backport-5cd1ac15756e.patch
-Patch190: backport-dcfcc4acabf9.patch
-Patch191: backport-d0c75dc4c028.patch
-Patch192: backport-cbb484d008e1.patch
-Patch193: backport-83a784a15b47.patch
-Patch194: backport-8a9255405ca6.patch
-Patch195: backport-381b4ff16f7f.patch
-Patch196: backport-1ee8b11c1106.patch
-Patch197: backport-009401506e3d.patch
-Patch198: backport-36522685435f.patch
-Patch199: backport-2d670d258b2e.patch
-Patch200: backport-4f14d97a620c.patch
-Patch201: backport-c4d51191954c.patch
-Patch202: backport-305c6b901a44.patch
-Patch203: backport-986707b461eb.patch
-Patch204: backport-207e11f04f0f.patch
-Patch205: backport-acfd2631b95e.patch
-Patch206: backport-3e6bca616b34.patch
-Patch207: backport-bdb30883f352.patch
-Patch208: backport-261a2f51df86.patch
-Patch209: backport-ffe7a07597b4.patch
-Patch210: backport-a89ca7890165.patch
-Patch211: backport-519bf1f8f3bb.patch
-Patch212: backport-0fbf40089a6f.patch
-Patch213: backport-77e03ac856b3.patch
-Patch214: backport-4923854f24ee.patch
-Patch215: backport-71c6a6231766.patch
-Patch216: backport-5cb7ff13eec6.patch
-Patch217: backport-ce47b7897d4a.patch
-Patch218: backport-87279cafc0b6.patch
-Patch219: backport-188d5305297f.patch
-Patch220: backport-edf942201dd1.patch
-Patch221: backport-16b79fbf28ad.patch
-Patch222: backport-1077a93425d2.patch
-Patch223: backport-dc5a77c6c495.patch
-Patch224: backport-dfb428cb1142.patch
-Patch225: backport-70cbd9a08d65.patch
-Patch226: backport-314d36039052.patch
-Patch227: backport-4565af21821a.patch
-Patch228: 0006-x86-vpt-fix-injection-to-remote-vCPU.patch
-Patch229: quirk-hp-gen8-rmrr.patch
-Patch230: quirk-pci-phantom-function-devices.patch
-Patch231: 0002-libxc-retry-shadow-ops-if-EBUSY-is-returned.patch
-Patch232: avoid-gnt-unmap-tlb-flush-if-not-accessed.patch
-Patch233: 0001-x86-time-Don-t-use-EFI-s-GetTime-call.patch
-Patch234: 0001-efi-Workaround-page-fault-during-runtime-service.patch
-Patch235: 0001-libxl-Don-t-insert-PCI-device-into-xenstore-for-HVM-.patch
-Patch236: livepatch-ignore-duplicate-new.patch
-Patch237: 0001-lib-Add-a-generic-implementation-of-current_text_add.patch
-Patch238: 0002-sched-Remove-dependency-on-__LINE__-for-release-buil.patch
-Patch239: pygrub-Ignore-GRUB2-if-statements.patch
-Patch240: libfsimage-Add-support-for-btrfs.patch
-Patch241: quiet-broke-irq-affinity.patch
-Patch242: xen-hide-AVX512-on-SKX-by-default.patch
-Patch243: 0001-common-page_alloc-don-t-idle-scrub-before-microcode-.patch
-Patch244: vpci-drop-const.patch
-Patch245: pci-cache-memory-decode-bit.patch
-Patch246: pci-cache-msi-x-enabled-bit.patch
-Patch247: tlb-flush-1.patch
-Patch248: tlb-flush-2.patch
-Patch249: xen-tweak-cmdline-defaults.patch
-Patch250: xen-tweak-debug-overhead.patch
-Patch251: tweak-iommu-policy.patch
-Patch252: tweak-sc-policy.patch
-Patch253: disable-core-parking.patch
-Patch254: remove-info-leak.patch
-Patch255: 0001-Allocate-space-in-structs-pre-emptively-to-increase-.patch
-Patch256: 0001-x86-mm-partially-revert-37201c62-make-logdirty-and-i.patch
-Patch257: hitachi-driver-domain-ssid.patch
-Patch258: install_targets_for_test_x86_emulator.patch
-Patch259: xen-define-offsets-for-kdump.patch
-Patch260: xen-scheduler-auto-privdom-weight.patch
-Patch261: xen-hvm-disable-tsc-ramping.patch
-Patch262: xen-default-cpufreq-governor-to-performance-on-intel.patch
-Patch263: i8259-timers-pick-online-vcpu.patch
-Patch264: revert-ca2eee92df44.patch
-Patch265: libxc-cpuid-cores_per_socket.patch
-Patch266: libxc-cpu-clear-deps.patch
-Patch267: libxc-cpu-policies.patch
-Patch268: max-featureset-compat.patch
-Patch269: pygrub-add-disk-as-extra-group.patch
-Patch270: pygrub-add-default-and-extra-args.patch
-Patch271: pygrub-always-boot-default.patch
-Patch272: pygrub-friendly-no-fs.patch
-Patch273: pygrub-default-xenmobile-kernel.patch
-Patch274: pygrub-blacklist-support.patch
-Patch275: oem-bios-xensource.patch
-Patch276: misc-log-guest-consoles.patch
-Patch277: track-nonaffine-time.patch
-Patch278: mixed-domain-runstates.patch
-Patch279: xenguest.patch
-Patch280: xen-vmdebug.patch
-Patch281: 0001-x86-hvmloader-account-for-external-components-consum.patch
-Patch282: oxenstore-censor-sensitive-data.patch
-Patch283: oxenstore-large-packets.patch
-Patch284: nvidia-vga.patch
-Patch285: hvmloader-disable-pci-option-rom-loading.patch
-Patch286: xen-force-software-vmcs-shadow.patch
-Patch287: 0001-x86-vvmx-add-initial-PV-EPT-support-in-L0.patch
-Patch288: use-msr-ll-instead-of-vmcs-efer.patch
-Patch289: revert-4a7e71aa0851-partial.patch
-Patch290: add-pv-iommu-headers.patch
-Patch291: add-pv-iommu-local-domain-ops.patch
-Patch292: add-pv-iommu-foreign-support.patch
-Patch293: upstream-pv-iommu-tools.patch
-Patch294: Add-PV-IOMMU-elf-note.patch
-Patch295: allow-rombios-pci-config-on-any-host-bridge.patch
-Patch296: gvt-g-hvmloader+rombios.patch
-Patch297: xen-spec-ctrl-utility.patch
-Patch298: vtpm-ppi-acpi-dsm.patch
+Patch24: backport-851d59ed68fa.patch
+Patch25: backport-63ff9361ea21.patch
+Patch26: backport-2f3bba0c0021.patch
+Patch27: backport-b2182e4a759b.patch
+Patch28: backport-ea997a87b320.patch
+Patch29: backport-bc331423efe6.patch
+Patch30: backport-d2cad23d5b99.patch
+Patch31: backport-f4307bb268ed.patch
+Patch32: backport-3cb17c340e22.patch
+Patch33: backport-72f2d85ba160.patch
+Patch34: backport-fa470669f5ff.patch
+Patch35: backport-ca60678241a0.patch
+Patch36: backport-ff95dae53e5e.patch
+Patch37: backport-10acd21795a9.patch
+Patch38: backport-60737ee9c590.patch
+Patch39: backport-4a259353238d.patch
+Patch40: backport-c4f9a3bad3f1.patch
+Patch41: backport-cd8fc0e9f313.patch
+Patch42: backport-c04b84ec74a4.patch
+Patch43: backport-80ff09ffe2fc.patch
+Patch44: backport-b5afdd2e1b73.patch
+Patch45: backport-59bbbb823d3d.patch
+Patch46: backport-e96f634b3dbb.patch
+Patch47: backport-1d60c20260c7.patch
+Patch48: backport-4e0b4ccfc504.patch
+Patch49: backport-e51d31f79edc.patch
+Patch50: backport-4a5577940240.patch
+Patch51: backport-b2ea81d2b935.patch
+Patch52: backport-07b167d17e84.patch
+Patch53: backport-4af349a4047d.patch
+Patch54: backport-7c7c436ccb9c.patch
+Patch55: backport-e522c98c30a9.patch
+Patch56: backport-5a8efb1bd092.patch
+Patch57: backport-eaa324bfebcf.patch
+Patch58: backport-f1e574fa6dea.patch
+Patch59: backport-161c37d020a7.patch
+Patch60: backport-b95a72bb5b2d.patch
+Patch61: backport-5828b94b252c.patch
+Patch62: backport-fb751d9a2431.patch
+Patch63: backport-cb860a95a970.patch
+Patch64: backport-3b5201e8cf87.patch
+Patch65: backport-31c655497461.patch
+Patch66: backport-694d79ed5aac.patch
+Patch67: backport-defaf651631a.patch
+Patch68: backport-43e863a02d81.patch
+Patch69: backport-c81b287e00b1.patch
+Patch70: backport-91d4159a34c4.patch
+Patch71: backport-fc3090a47b21.patch
+Patch72: backport-098e27578b0b.patch
+Patch73: backport-484e88e31d14.patch
+Patch74: backport-408a191b749b.patch
+Patch75: backport-82f7f7be462d.patch
+Patch76: backport-0742b0a081c2.patch
+Patch77: backport-47342d8f490c.patch
+Patch78: backport-8c01f267eff3.patch
+Patch79: backport-58feb9e0ac70.patch
+Patch80: backport-bc2cda8c5980.patch
+Patch81: backport-63d077ede470.patch
+Patch82: backport-88a9501a848a.patch
+Patch83: backport-141db3325bf2.patch
+Patch84: backport-b1fdd7d0e47e.patch
+Patch85: backport-f29c2fb064ef.patch
+Patch86: backport-e077d26621a3.patch
+Patch87: backport-2c5f888204d9.patch
+Patch88: backport-0902958b51a6.patch
+Patch89: backport-a5823065558b.patch
+Patch90: backport-9cf2b44c8eb5.patch
+Patch91: backport-c2b804190437.patch
+Patch92: backport-b9bf85b5fd91.patch
+Patch93: backport-20d34c1e8240.patch
+Patch94: backport-193126757d0f.patch
+Patch95: backport-1cbeb625a355.patch
+Patch96: backport-35fba21e512c.patch
+Patch97: backport-4fa1c2ba00b0.patch
+Patch98: backport-b623fde53740.patch
+Patch99: backport-f30071fbb099.patch
+Patch100: backport-28934a0748cd.patch
+Patch101: backport-b6aa39f210d4.patch
+Patch102: backport-916274cd6db8.patch
+Patch103: backport-7bc02d1f08c5.patch
+Patch104: backport-b44b7af7c8aa.patch
+Patch105: backport-e48a3107f6e8.patch
+Patch106: backport-60acdb3ab5fd.patch
+Patch107: backport-5c61467f1658.patch
+Patch108: backport-d3e954aab8fd.patch
+Patch109: backport-aff7317d9fcb.patch
+Patch110: backport-1f82dd558310.patch
+Patch111: backport-aa057dbd3f36.patch
+Patch112: backport-08f539a7fbb2.patch
+Patch113: backport-5c05c4a2b261.patch
+Patch114: backport-8eed56995dc6.patch
+Patch115: backport-8974056f1f7a.patch
+Patch116: backport-37b069fc3bb9.patch
+Patch117: backport-e5865e780463.patch
+Patch118: backport-1b7dfe88f5fb.patch
+Patch119: backport-64d32b75e6e3.patch
+Patch120: backport-94039d97e2e3.patch
+Patch121: backport-c27c8922f2c6.patch
+Patch122: backport-df2209f9b792.patch
+Patch123: backport-b3a9037550df.patch
+Patch124: backport-9de79317e844.patch
+Patch125: backport-98ae35cab0e4.patch
+Patch126: backport-72cad62abbaa.patch
+Patch127: backport-024e7131be5c.patch
+Patch128: backport-79fcc0e9d7df.patch
+Patch129: backport-0e1bd15a1d5d.patch
+Patch130: backport-4a7e71aa0851.patch
+Patch131: backport-c852ca5c05f3.patch
+Patch132: backport-66c8e9b76c61.patch
+Patch133: backport-03e484a4f6fb.patch
+Patch134: backport-6d5111b10e08.patch
+Patch135: backport-64b21662b1b1.patch
+Patch136: backport-9e30bd8f4a8c.patch
+Patch137: backport-754a29cacf8e.patch
+Patch138: backport-752ec9a9b195.patch
+Patch139: backport-9b7d79388943.patch
+Patch140: backport-b25b28ede1cb.patch
+Patch141: backport-cc47813c4a2c.patch
+Patch142: backport-5246924acf79.patch
+Patch143: backport-8d336fcb6ea6.patch
+Patch144: backport-3a28da8f4daf.patch
+Patch145: backport-a184ac74f5e0.patch
+Patch146: backport-dcbf8210f3f3.patch
+Patch147: backport-2f413e22fa5e.patch
+Patch148: backport-c01855bec572.patch
+Patch149: backport-5c56361c618e.patch
+Patch150: backport-28301682f492.patch
+Patch151: backport-555866cb5600.patch
+Patch152: backport-f29cc14de1d1.patch
+Patch153: backport-2636fcdc15c7.patch
+Patch154: backport-848b6bc8c9f3.patch
+Patch155: backport-3fc44151d83d.patch
+Patch156: backport-a2bbb140be9d.patch
+Patch157: backport-b953a99da98d.patch
+Patch158: backport-dd05d265b8ab.patch
+Patch159: backport-1191ce954f64.patch
+Patch160: backport-446a90345c89.patch
+Patch161: backport-db6daa9bf411.patch
+Patch162: backport-7ab695198123.patch
+Patch163: backport-819c3cb186a8.patch
+Patch164: backport-c11772277fe5.patch
+Patch165: backport-c989ff614f6b.patch
+Patch166: backport-8c12e47a5d3b.patch
+Patch167: backport-b28b590d4a23.patch
+Patch168: backport-9a474fcceccf.patch
+Patch169: backport-d444763f8ca5.patch
+Patch170: backport-5873740e41ac.patch
+Patch171: backport-50bbacacb814.patch
+Patch172: backport-3125ca0da2d8.patch
+Patch173: backport-2d779cabddfa.patch
+Patch174: backport-22650d605462.patch
+Patch175: backport-cca662dea760.patch
+Patch176: backport-060e9ab6e47b.patch
+Patch177: backport-b8ef1526e238.patch
+Patch178: backport-51b956f336fd.patch
+Patch179: backport-a689b121993a.patch
+Patch180: backport-433ed7d4f8ed.patch
+Patch181: backport-a514b5499239.patch
+Patch182: backport-edd31f0fe9d7.patch
+Patch183: backport-3c7186b2a82b.patch
+Patch184: backport-24d76e388bd7.patch
+Patch185: backport-5c5bb8dab7e8.patch
+Patch186: backport-1db7829e5657.patch
+Patch187: backport-b541c627b227.patch
+Patch188: backport-fd23bc59c2db.patch
+Patch189: backport-31d9c88a3857.patch
+Patch190: backport-bd0b3a876d80.patch
+Patch191: backport-cb50e4033717.patch
+Patch192: backport-353e5952943f.patch
+Patch193: backport-c5c45bcbd6a1.patch
+Patch194: backport-c292772b4945.patch
+Patch195: backport-382dd0d166cb.patch
+Patch196: backport-50baf2d9f7bb.patch
+Patch197: backport-b7838d12bd1a.patch
+Patch198: backport-3907ea4ba9c9.patch
+Patch199: backport-07e57af2b471.patch
+Patch200: backport-a405bf42edde.patch
+Patch201: backport-5cd1ac15756e.patch
+Patch202: backport-dcfcc4acabf9.patch
+Patch203: backport-d0c75dc4c028.patch
+Patch204: backport-cbb484d008e1.patch
+Patch205: backport-83a784a15b47.patch
+Patch206: backport-8a9255405ca6.patch
+Patch207: backport-381b4ff16f7f.patch
+Patch208: backport-1ee8b11c1106.patch
+Patch209: backport-009401506e3d.patch
+Patch210: backport-36522685435f.patch
+Patch211: backport-2d670d258b2e.patch
+Patch212: backport-4f14d97a620c.patch
+Patch213: backport-c4d51191954c.patch
+Patch214: backport-305c6b901a44.patch
+Patch215: backport-986707b461eb.patch
+Patch216: backport-207e11f04f0f.patch
+Patch217: backport-acfd2631b95e.patch
+Patch218: backport-3e6bca616b34.patch
+Patch219: backport-bdb30883f352.patch
+Patch220: backport-261a2f51df86.patch
+Patch221: backport-ffe7a07597b4.patch
+Patch222: backport-a89ca7890165.patch
+Patch223: backport-519bf1f8f3bb.patch
+Patch224: backport-0fbf40089a6f.patch
+Patch225: backport-77e03ac856b3.patch
+Patch226: backport-4923854f24ee.patch
+Patch227: backport-71c6a6231766.patch
+Patch228: backport-5cb7ff13eec6.patch
+Patch229: backport-ce47b7897d4a.patch
+Patch230: backport-87279cafc0b6.patch
+Patch231: backport-188d5305297f.patch
+Patch232: backport-edf942201dd1.patch
+Patch233: backport-16b79fbf28ad.patch
+Patch234: backport-1077a93425d2.patch
+Patch235: backport-dc5a77c6c495.patch
+Patch236: backport-dfb428cb1142.patch
+Patch237: backport-70cbd9a08d65.patch
+Patch238: backport-314d36039052.patch
+Patch239: backport-4565af21821a.patch
+Patch240: 0006-x86-vpt-fix-injection-to-remote-vCPU.patch
+Patch241: quirk-hp-gen8-rmrr.patch
+Patch242: quirk-pci-phantom-function-devices.patch
+Patch243: 0002-libxc-retry-shadow-ops-if-EBUSY-is-returned.patch
+Patch244: avoid-gnt-unmap-tlb-flush-if-not-accessed.patch
+Patch245: 0001-x86-time-Don-t-use-EFI-s-GetTime-call.patch
+Patch246: 0001-efi-Workaround-page-fault-during-runtime-service.patch
+Patch247: 0001-libxl-Don-t-insert-PCI-device-into-xenstore-for-HVM-.patch
+Patch248: livepatch-ignore-duplicate-new.patch
+Patch249: 0001-lib-Add-a-generic-implementation-of-current_text_add.patch
+Patch250: 0002-sched-Remove-dependency-on-__LINE__-for-release-buil.patch
+Patch251: pygrub-Ignore-GRUB2-if-statements.patch
+Patch252: libfsimage-Add-support-for-btrfs.patch
+Patch253: quiet-broke-irq-affinity.patch
+Patch254: xen-hide-AVX512-on-SKX-by-default.patch
+Patch255: 0001-common-page_alloc-don-t-idle-scrub-before-microcode-.patch
+Patch256: vpci-drop-const.patch
+Patch257: pci-cache-memory-decode-bit.patch
+Patch258: pci-cache-msi-x-enabled-bit.patch
+Patch259: tlb-flush-1.patch
+Patch260: tlb-flush-2.patch
+Patch261: xen-tweak-cmdline-defaults.patch
+Patch262: xen-tweak-debug-overhead.patch
+Patch263: tweak-iommu-policy.patch
+Patch264: tweak-sc-policy.patch
+Patch265: disable-core-parking.patch
+Patch266: remove-info-leak.patch
+Patch267: 0001-Allocate-space-in-structs-pre-emptively-to-increase-.patch
+Patch268: 0001-x86-mm-partially-revert-37201c62-make-logdirty-and-i.patch
+Patch269: hitachi-driver-domain-ssid.patch
+Patch270: install_targets_for_test_x86_emulator.patch
+Patch271: xen-define-offsets-for-kdump.patch
+Patch272: xen-scheduler-auto-privdom-weight.patch
+Patch273: xen-hvm-disable-tsc-ramping.patch
+Patch274: xen-default-cpufreq-governor-to-performance-on-intel.patch
+Patch275: i8259-timers-pick-online-vcpu.patch
+Patch276: revert-ca2eee92df44.patch
+Patch277: libxc-cpuid-cores_per_socket.patch
+Patch278: libxc-cpu-clear-deps.patch
+Patch279: libxc-cpu-policies.patch
+Patch280: max-featureset-compat.patch
+Patch281: pygrub-add-disk-as-extra-group.patch
+Patch282: pygrub-add-default-and-extra-args.patch
+Patch283: pygrub-always-boot-default.patch
+Patch284: pygrub-friendly-no-fs.patch
+Patch285: pygrub-default-xenmobile-kernel.patch
+Patch286: pygrub-blacklist-support.patch
+Patch287: oem-bios-xensource.patch
+Patch288: misc-log-guest-consoles.patch
+Patch289: track-nonaffine-time.patch
+Patch290: mixed-domain-runstates.patch
+Patch291: xenguest.patch
+Patch292: xen-vmdebug.patch
+Patch293: 0001-x86-hvmloader-account-for-external-components-consum.patch
+Patch294: oxenstore-censor-sensitive-data.patch
+Patch295: oxenstore-large-packets.patch
+Patch296: nvidia-vga.patch
+Patch297: hvmloader-disable-pci-option-rom-loading.patch
+Patch298: xen-force-software-vmcs-shadow.patch
+Patch299: 0001-x86-vvmx-add-initial-PV-EPT-support-in-L0.patch
+Patch300: use-msr-ll-instead-of-vmcs-efer.patch
+Patch301: revert-4a7e71aa0851-partial.patch
+Patch302: add-pv-iommu-headers.patch
+Patch303: add-pv-iommu-local-domain-ops.patch
+Patch304: add-pv-iommu-foreign-support.patch
+Patch305: upstream-pv-iommu-tools.patch
+Patch306: Add-PV-IOMMU-elf-note.patch
+Patch307: allow-rombios-pci-config-on-any-host-bridge.patch
+Patch308: gvt-g-hvmloader+rombios.patch
+Patch309: xen-spec-ctrl-utility.patch
+Patch310: vtpm-ppi-acpi-dsm.patch
 
 # XCP-ng patches
 # Intel Digital Thermal Sensors
@@ -373,38 +385,6 @@ Patch1034: 0001-x86-ACPI-optimise-C3-entry-on-AMD-CPUs.patch
 
 # libxenstat fix backport
 Patch1035: 0001-tools-libxenstat-don-t-lose-all-VIFs-when-dom0-has-n.patch
-
-# XSA-542, XSA-543
-Patch1036: xsa542-4.17.patch
-Patch1037: xsa543.patch
-
-# XSA 534
-Patch1038: xsa534-4.20.patch
-
-# XSA 537
-Patch1039: xsa537-4.19.patch
-
-# XSA 538
-Patch1040: xsa538.patch
-
-# XSA 539
-Patch1041: xsa539.patch
-Patch1042: 0001-xenguest-Map-the-Generation-ID-fully-if-it-crosses-a.patch
-
-# XSA 540
-Patch1043: xsa540-4.21.patch
-
-# XSA 548
-Patch1044: xsa548.patch
-
-# XSA-549
-Patch1045: xsa549.patch
-
-# XSA-550
-Patch1046: xsa550.patch
-
-# XSA-551
-Patch1047: xsa551-4.17.patch
 
 ExclusiveArch: x86_64
 
@@ -1260,6 +1240,25 @@ fi
 %{?_cov_results_package}
 
 %changelog
+* Thu Dec 17 2026 Lucas Pottier <lucas.pottier@vates.tech> - 4.17.7-9.1
+- Sync with XenServer 4.17.7-9
+- Remove XSA patches now part of XS release
+- *** Upstream changelog ***
+  * Tue Dec 15 2026 Andrew Cooper <andrew.cooper3@citrix.com> - 4.17.7-9
+  - Fixes for:
+    - XSA-534 CVE-2026-142561
+    - XSA-536 CVE-2026-119784
+    - XSA-537 CVE-2026-119786
+    - XSA-538 CVE-2026-119787
+    - XSA-539 CVE-2026-119788
+    - XSA-540 CVE-2026-142560
+    - XSA-542 CVE-2026-142563
+    - XSA-543 CVE-2026-142564
+    - XSA-548 CVE-2026-142565
+    - XSA-549 CVE-2026-142566
+    - XSA-550 CVE-2026-142567
+    - XSA-551 CVE-2026-142568
+
 * Sat Dec 12 2026 David Morel <david.morel@vates.tech> - 4.17.7-8.5
 - Fix for XSA-549 CVE-2026-142566
 - Fix for XSA-550 CVE-2026-142567
